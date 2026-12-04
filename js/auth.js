@@ -14,6 +14,10 @@
   };
 
   const API_URL = (window.CONFIG && window.CONFIG.API_URL) || '';
+  // On a separate static host, start waking the free-tier server as soon as a page loads.
+  if (/^https?:\/\//i.test(API_URL) && typeof fetch === 'function') {
+    fetch(`${API_URL}/live`, { cache: 'no-store' }).catch(() => {});
+  }
 
   function normalizeEmail(email) {
     return String(email || '').trim().toLowerCase();
@@ -83,7 +87,8 @@
     }
 
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 45000);
+    // A free-tier server sleeps when idle and needs about a minute to wake.
+    const timeout = window.setTimeout(() => controller.abort(), 90000);
     try {
       const response = await fetch(`${API_URL}${path}`, {
         method: options.method || 'GET',
@@ -116,7 +121,7 @@
     } catch (error) {
       return {
         success: false,
-        message: error.name === 'AbortError' ? 'The server took too long to respond. Please try again.' : `Unable to reach the ${app.name} API. Please try again in a moment.`,
+        message: error.name === 'AbortError' ? 'The server took too long to respond. It may still be starting; please try again in a moment.' : `Unable to reach the ${app.name} API. Please try again in a moment.`,
         status: 0,
         data: null
       };

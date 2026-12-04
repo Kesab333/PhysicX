@@ -1,6 +1,9 @@
 (function () {
   // Public overrides may be defined before this script; keep secrets on the server.
   const settings = window.PHYSICX_CONFIG || {};
+  // GitHub Pages hosts only static files, so the API and app live on the PhysicX server.
+  const staticHost = /\.github\.io$/i.test(window.location.hostname);
+  const server = String(settings.SERVER_URL || 'https://physicx-api.onrender.com').replace(/\/+$/, '');
   const base = String(settings.WEBSITE_BASE || '').replace(/\/+$/, '');
   const route = (path) => `${base}/${String(path || '').replace(/^\/+/, '')}`;
   const appContext = Object.freeze({
@@ -11,8 +14,8 @@
   });
   window.APP_CONTEXT = appContext;
   window.CONFIG = Object.freeze({
-    API_URL: String(settings.API_URL || '/api').replace(/\/+$/, ''),
-    APP_URL: settings.APP_URL || '/app/',
+    API_URL: String(settings.API_URL || (staticHost ? `${server}/api` : '/api')).replace(/\/+$/, ''),
+    APP_URL: settings.APP_URL || (staticHost ? `${server}/app/` : '/app/'),
     APP_NAME: appContext.name, APP_BASE: base, STORAGE_PREFIX: appContext.id,
     SUPPORT_EMAIL: settings.SUPPORT_EMAIL || 'physicx.support@gmail.com',
     OTP_EXPIRY_MINUTES: 10, BRAND_COLOR: appContext.accent
