@@ -47,7 +47,7 @@ test('requests use the same-origin API and preserve flat response bodies', async
   assert.equal(request.url, '/api/me');
   assert.equal(request.options.headers.Authorization, 'Bearer test-token');
   assert.equal(result.data.email, 'user@example.test');
-  assert.equal(context.CONFIG.APP_URL, '/app/');
+  assert.equal(context.CONFIG.APP_URL, undefined, 'the website never links into the app');
   assert.equal(context.APP_CONTEXT.route('login.html'), '/login.html');
 });
 
@@ -77,4 +77,16 @@ test('payment confirmation checks the current server-owned order', async () => {
   assert.equal(await context.APP_PAYMENTS.pollPayment('order_123', { attempts: 1 }), 'confirmed');
   context.APP_AUTH.apiRequest = async () => ({ success: false, status: 404 });
   assert.equal(await context.APP_PAYMENTS.pollPayment('someone-elses-order', { attempts: 1 }), 'unavailable');
+});
+
+test('GitHub Pages pages link inside the repository and call the PhysicX server', () => {
+  const context = {
+    document: { addEventListener() {}, querySelectorAll: () => [], getElementById: () => null },
+    location: { hostname: 'kesab333.github.io', pathname: '/PhysicX/about/about.html' }
+  };
+  context.window = context;
+  vm.createContext(context);
+  vm.runInContext(source('config'), context);
+  assert.equal(context.APP_CONTEXT.route('login.html'), '/PhysicX/login.html');
+  assert.equal(context.CONFIG.API_URL, 'https://physicx-api.onrender.com/api');
 });

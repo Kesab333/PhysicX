@@ -1,167 +1,235 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard - PhysicX</title>
-  <meta name="description" content="View your PhysicX account, license status, and trial details." />
-  <meta name="robots" content="noindex, nofollow" />
-  <link rel="icon" type="image/png" href="assets/icon/logo.png" />
-  <link rel="stylesheet" href="shared.css" />
-  <link rel="stylesheet" href="auth.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account — PhysicX</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="assets/icon/logo.png">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="dashboard.css">
 </head>
-<body>
-  <!-- ═══ UNIVERSAL NAV ═══ -->
-<nav class="site-nav" id="site-nav">
-  <div class="nav-inner">
-    <a href="/index.html" class="nav-logo" aria-label="PhysicX Home">
-      <img src="assets/icon/logo.png"       alt="PhysicX Logo"       style="height:34px;">
-      <span class="nav-logo-text">Physic<span>X</span></span>
-    </a>
-    <ul class="nav-links" id="nav-links" role="list">
-      <li><a href="/index.html">Home</a></li>
-      <li><a href="/pricing.html">Pricing</a></li>
-      <li><a href="/gallery/gallery.html">Gallery</a></li>
-      <li><a href="/index.html#features">Features</a></li>
-      <li><a href="/docs/index.html">Documentation</a></li>
-      <li><a href="/about/about.html">About</a></li>
-      <li><a href="/contacts/contact.html">Contact</a></li>
-      <li><a href="/index.html#download-section" class="nav-download">Download</a></li>
-    </ul>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
+<body data-footer="none">
+<main class="dash">
+  <div class="container dash-layout">
+    <aside class="dash-side">
+      <div class="dash-me">
+        <span class="avatar" data-initials>PX</span>
+        <div><strong data-name>Your account</strong><span data-email></span></div>
+      </div>
+      <nav aria-label="Account">
+        <ul class="dash-menu">
+          <li><a href="#overview" data-tab="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</a></li>
+          <li><a href="#profile" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</a></li>
+          <li><a href="#security" data-tab="security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Security</a></li>
+          <li><a href="#devices" data-tab="devices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Devices</a></li>
+          <li><a href="#billing" data-tab="billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Plan &amp; billing</a></li>
+          <li><a href="#privacy" data-tab="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Your data</a></li>
+          <li><a href="#help" data-tab="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Help &amp; report</a></li>
+          <li class="sep" aria-hidden="true"></li>
+          <li><a href="#" class="danger" data-sign-out-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Sign out</a></li>
+        </ul>
+      </nav>
+    </aside>
 
-  <main class="page-shell">
-    <section class="dashboard-shell">
-      <div class="container">
-        <div class="dashboard-hero reveal">
+    <div class="dash-main">
+      <!-- Overview -->
+      <section class="panel" id="panel-overview" aria-labelledby="h-overview">
+        <div class="panel-head"><h1 id="h-overview">Hi, <span data-first-name>there</span></h1><p>Your account at a glance.</p></div>
+        <div id="dash-alert" class="status-message" aria-live="polite"></div>
+
+        <div class="box"><div class="box-body plan-card">
           <div>
-            <span class="badge badge-blue">Account center</span>
-            <h1>PhysicX dashboard</h1>
-            <p>
-              This dashboard reflects backend-authenticated account state, live trial metadata, and the same identity model intended for future installer sign-in.
-            </p>
+            <div class="plan-meta"><span class="badge badge-blue" data-plan-name><span class="skeleton"></span></span><span class="badge" data-plan-status></span></div>
+            <div class="big"><span data-days>–</span> <small data-days-label>days left</small></div>
+            <div class="progress" data-progress><i></i></div>
+            <span class="muted" style="font-size:.875rem;" data-expiry-line></span>
           </div>
-          <div class="dashboard-actions">
-            <a href="/app/" class="btn btn-primary">Open PhysicX App</a>
-            <a href="/login.html" data-download-latest class="btn btn-secondary">Download latest release</a>
-            <a href="/pricing.html" class="btn btn-secondary">Upgrade license</a>
-            <a href="/docs/index.html" class="btn btn-secondary">Read docs</a>
-            <button type="button" class="btn btn-primary" data-auth-logout>Logout</button>
+          <div class="plan-actions">
+            <a href="login.html" class="btn btn-primary" data-download-latest><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Download for Windows</a>
+            <a href="pricing.html" class="btn btn-secondary" data-upgrade>Upgrade plan</a>
           </div>
+        </div></div>
+
+        <div class="box">
+          <div class="box-head"><div><h2>Security checkup</h2><p data-checkup-summary>Checking…</p></div></div>
+          <div class="rows" data-checkup></div>
+        </div>
+      </section>
+
+      <!-- Profile -->
+      <section class="panel" id="panel-profile" aria-labelledby="h-profile">
+        <div class="panel-head"><h1 id="h-profile">Profile</h1><p>How you appear in PhysicX and Connect.</p></div>
+        <form class="box" id="profile-form" novalidate>
+          <div class="box-body">
+            <div class="field"><label for="p-name">Name</label><input id="p-name" name="name" maxlength="120" autocomplete="name"></div>
+            <div class="field"><label for="p-email">Email</label><input id="p-email" type="email" disabled><span class="hint">Your sign-in email can't be changed. Contact support if you lost access to it.</span></div>
+            <div class="field-row">
+              <div class="field"><label for="p-role">I am a</label>
+                <select id="p-role" name="role"><option value="">Choose…</option><option value="student">Student</option><option value="teacher">Teacher</option><option value="researcher">Researcher</option><option value="engineer">Engineer</option><option value="other">Other</option></select></div>
+              <div class="field"><label for="p-org">School or organisation</label><input id="p-org" name="organization" maxlength="120" autocomplete="organization"></div>
+            </div>
+            <p class="hint">Member since <span data-member-since>–</span></p>
+          </div>
+          <div class="box-foot"><button class="btn btn-primary" type="submit">Save changes</button></div>
+        </form>
+      </section>
+
+      <!-- Security -->
+      <section class="panel" id="panel-security" aria-labelledby="h-security">
+        <div class="panel-head"><h1 id="h-security">Security</h1><p>Protect your account and control where you're signed in.</p></div>
+
+        <form class="box" id="password-form" novalidate>
+          <div class="box-head"><div><h2>Password</h2><p>Changing it signs you out everywhere else.</p></div></div>
+          <div class="box-body">
+            <div class="field"><label for="s-current">Current password</label><input id="s-current" name="current" type="password" autocomplete="current-password" required data-toggle></div>
+            <div class="field-row">
+              <div class="field"><label for="s-new">New password</label><input id="s-new" name="next" type="password" autocomplete="new-password" minlength="8" required data-toggle></div>
+              <div class="field"><label for="s-confirm">Confirm new password</label><input id="s-confirm" name="confirm" type="password" autocomplete="new-password" required></div>
+            </div>
+            <div class="status-message" data-msg aria-live="polite"></div>
+          </div>
+          <div class="box-foot"><button class="btn btn-primary" type="submit">Update password</button></div>
+        </form>
+
+        <div class="box">
+          <div class="box-head"><div><h2>Recovery email</h2><p>A second address that can receive password-reset codes.</p></div></div>
+          <div class="box-body" data-recovery></div>
         </div>
 
-        <div class="dashboard-grid">
-          <div class="dashboard-stack">
-            <article class="dashboard-panel reveal reveal-delay-1">
-              <div class="dashboard-profile">
-                <div id="dashboard-avatar" class="dashboard-avatar">PX</div>
-                <div>
-                  <div class="dashboard-subtle">Authenticated account</div>
-                  <div id="dashboard-email" class="dashboard-email">Loading...</div>
-                </div>
-              </div>
-
-              <div id="dashboard-license-message" class="status-message status-info show" style="margin-top:1rem;">
-                Loading current license state...
-              </div>
-
-              <div class="dashboard-stat-grid">
-                <div class="dashboard-stat">
-                  <label>License Type</label>
-                  <strong id="dashboard-license-type">Loading...</strong>
-                </div>
-                <div class="dashboard-stat">
-                  <label>Status</label>
-                  <strong id="dashboard-license-status">Checking...</strong>
-                </div>
-                <div class="dashboard-stat">
-                  <label>Days Remaining</label>
-                  <strong id="dashboard-days-remaining">Calculating...</strong>
-                </div>
-                <div class="dashboard-stat">
-                  <label>Expiry Date</label>
-                  <strong id="dashboard-expiry">Loading...</strong>
-                </div>
-              </div>
-
-              <div
-                id="dashboard-device-warning"
-                class="status-message status-warning"
-                style="display:none; margin-top:1rem;"
-              ></div>
-            </article>
-
-            <article class="dashboard-panel reveal reveal-delay-2">
-              <div class="dashboard-subtle">Trial progress</div>
-              <div class="dashboard-license-bar" aria-hidden="true">
-                <div id="dashboard-license-fill" class="dashboard-license-fill"></div>
-              </div>
-              <div class="dashboard-checklist" style="margin-top:1rem;">
-                <div class="dashboard-checklist-item">Email verification passed and account is ready for protected API calls.</div>
-                <div class="dashboard-checklist-item">JWT login session is active for dashboard and future installer authentication.</div>
-                <div class="dashboard-checklist-item">License tracking is server-side so trial logic stays trustworthy across devices.</div>
-              </div>
-            </article>
+        <div class="box">
+          <div class="rows">
+            <div class="row">
+              <div class="row-main"><div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg></div>
+                <div><strong>Sign out everywhere</strong><span>Ends every session on the website and in the app. You stay signed in here.</span></div></div>
+              <div class="row-actions"><button class="btn btn-secondary" type="button" data-open="dlg-signout">Sign out everywhere</button></div>
+            </div>
+            <div class="row">
+              <div class="row-main"><div class="row-icon warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17v.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+                <div><strong>Something looks wrong?</strong><span>Report suspicious activity and lock out other sessions.</span></div></div>
+              <div class="row-actions"><a class="btn btn-secondary" href="#help">Report</a></div>
+            </div>
           </div>
-
-          <aside class="dashboard-stack">
-            <article class="dashboard-panel reveal reveal-delay-1">
-              <div class="dashboard-subtle">Validation state</div>
-              <div class="dashboard-stat-grid" style="margin-top:1rem;">
-                <div class="dashboard-stat">
-                  <label>Email Verification</label>
-                  <strong id="dashboard-verification">Checking...</strong>
-                </div>
-                <div class="dashboard-stat">
-                  <label>Desktop Readiness</label>
-                  <strong id="dashboard-sync-state">Syncing...</strong>
-                </div>
-                <div class="dashboard-stat">
-                  <label>Current Device</label>
-                  <strong id="dashboard-current-device">Loading...</strong>
-                </div>
-                <div class="dashboard-stat">
-                  <label>Device Changes Used</label>
-                  <strong id="dashboard-device-changes-used">Loading...</strong>
-                </div>
-                <div class="dashboard-stat">
-                  <label>Remaining Changes</label>
-                  <strong id="dashboard-remaining-device-changes">Loading...</strong>
-                </div>
-              </div>
-            </article>
-
-            <article class="dashboard-panel reveal reveal-delay-2">
-              <div class="dashboard-subtle">What this account now supports</div>
-              <div class="dashboard-checklist" style="margin-top:1rem;">
-                <div class="dashboard-checklist-item">Trial enforcement for the current web onboarding flow.</div>
-                <div class="dashboard-checklist-item">Protected login for the upcoming PhysicX desktop installer.</div>
-                <div class="dashboard-checklist-item">Paid monthly and yearly upgrades now activate through Razorpay-backed checkout.</div>
-              </div>
-            </article>
-          </aside>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom" style="border-top:none; padding-top:0;">
-        <span>&copy; 2026 <span class="mono">PhysicX</span>. Server-tracked access control.</span>
-        <span><a href="/index.html#download-section" style="text-decoration:none;">Download desktop build</a></span>
-      </div>
+      <!-- Devices -->
+      <section class="panel" id="panel-devices" aria-labelledby="h-devices">
+        <div class="panel-head"><h1 id="h-devices">Devices</h1><p>Computers where the PhysicX app is signed in.</p></div>
+        <div class="stat-grid">
+          <div class="stat"><label>Active device</label><strong data-current-device>–</strong></div>
+          <div class="stat"><label>Device changes used</label><strong data-changes-used>–</strong></div>
+          <div class="stat"><label>Changes left</label><strong data-changes-left>–</strong></div>
+        </div>
+        <div class="box">
+          <div class="box-head"><div><h2>All devices</h2><p>Remove a computer you no longer use. Signing in on a new one uses a device change.</p></div></div>
+          <div class="rows" data-devices><div class="empty"><span class="skeleton"></span></div></div>
+        </div>
+      </section>
+
+      <!-- Billing -->
+      <section class="panel" id="panel-billing" aria-labelledby="h-billing">
+        <div class="panel-head"><h1 id="h-billing">Plan &amp; billing</h1><p>Your license and payment history.</p></div>
+        <div class="box">
+          <div class="rows">
+            <div class="row">
+              <div class="row-main"><div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z"/></svg></div>
+                <div><strong data-plan-title>–</strong><span data-plan-detail></span></div></div>
+              <div class="row-actions"><a class="btn btn-primary" href="pricing.html" data-upgrade>Upgrade plan</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="box-head"><div><h2>Payments</h2><p>Receipts are emailed by Razorpay.</p></div></div>
+          <div class="table-wrap" data-payments><div class="empty"><span class="skeleton"></span></div></div>
+        </div>
+      </section>
+
+      <!-- Privacy & data -->
+      <section class="panel" id="panel-privacy" aria-labelledby="h-privacy">
+        <div class="panel-head"><h1 id="h-privacy">Your data</h1><p>Download or delete what PhysicX stores about you.</p></div>
+        <div class="box">
+          <div class="rows">
+            <div class="row">
+              <div class="row-main"><div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg></div>
+                <div><strong>Download your data</strong><span>Account, plan, devices and payments as a JSON file.</span></div></div>
+              <div class="row-actions"><button class="btn btn-secondary" type="button" data-export>Download</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="box danger">
+          <div class="box-head"><div><h2>Delete account</h2><p>Permanently removes your account, plan, devices, payments records and Connect access. This can't be undone.</p></div></div>
+          <div class="box-foot" style="justify-content:flex-start;background:var(--surface);border-top:0;"><button class="btn btn-danger" type="button" data-open="dlg-delete">Delete my account</button></div>
+        </div>
+      </section>
+
+      <!-- Help -->
+      <section class="panel" id="panel-help" aria-labelledby="h-help">
+        <div class="panel-head"><h1 id="h-help">Help &amp; report</h1><p>Tell us about a problem with your account.</p></div>
+        <form class="box" id="report-form" novalidate>
+          <div class="box-head"><div><h2>Report a problem</h2><p>Goes straight to the PhysicX team. We reply by email.</p></div></div>
+          <div class="box-body">
+            <div class="field"><label for="r-cat">What happened?</label>
+              <select id="r-cat" name="category" required>
+                <option value="suspicious_activity">I see activity I don't recognise</option>
+                <option value="account_compromised">Someone else is using my account</option>
+                <option value="abuse">Abuse or harassment in Connect</option>
+                <option value="billing">A payment I didn't make</option>
+                <option value="other">Something else</option>
+              </select></div>
+            <div class="field"><label for="r-details">Details</label><textarea id="r-details" name="details" maxlength="5000" required placeholder="When did it happen and what did you notice?"></textarea></div>
+            <label class="check"><input type="checkbox" name="secure"> Also sign out every session on every device</label>
+            <div class="status-message" data-msg aria-live="polite" style="margin-top:16px;"></div>
+          </div>
+          <div class="box-foot"><button class="btn btn-primary" type="submit">Send report</button></div>
+        </form>
+        <div class="box">
+          <div class="rows">
+            <div class="row"><div class="row-main"><div><strong>Documentation</strong><span>Install, sign in and use the app.</span></div></div><div class="row-actions"><a class="btn btn-secondary" href="docs/documentation.html">Open docs</a></div></div>
+            <div class="row"><div class="row-main"><div><strong>Email support</strong><span data-support-email>physicx.support@gmail.com</span></div></div><div class="row-actions"><a class="btn btn-secondary" data-support-link href="mailto:physicx.support@gmail.com">Email us</a></div></div>
+          </div>
+        </div>
+      </section>
     </div>
-  </footer>
+  </div>
+</main>
 
-  <script src="js/config.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/download.js"></script>
-  <script src="js/dashboard.js"></script>
-  <script src="js/nav.js"></script>
+<dialog class="modal" id="dlg-signout">
+  <form method="dialog" data-confirm="signout">
+    <h2>Sign out everywhere?</h2>
+    <p>Every other browser and computer will need to sign in again.</p>
+    <div class="field"><label for="d-so-pass">Password</label><input id="d-so-pass" name="password" type="password" autocomplete="current-password" required></div>
+    <div class="status-message" data-msg></div>
+    <div class="actions"><button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button><button class="btn btn-primary" value="ok">Sign out everywhere</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="dlg-delete">
+  <form method="dialog" data-confirm="delete">
+    <h2>Delete your account?</h2>
+    <p>Your plan and data will be gone for good. Type <strong>DELETE</strong> and enter your password.</p>
+    <div class="field"><label for="d-del-word">Type DELETE</label><input id="d-del-word" name="confirm" autocomplete="off" required></div>
+    <div class="field"><label for="d-del-pass">Password</label><input id="d-del-pass" name="password" type="password" autocomplete="current-password" required></div>
+    <div class="status-message" data-msg></div>
+    <div class="actions"><button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button><button class="btn btn-danger" value="ok">Delete account</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="dlg-device">
+  <form method="dialog" data-confirm="device">
+    <h2>Remove this device?</h2>
+    <p><strong data-device-name></strong> will be signed out of the PhysicX app.</p>
+    <div class="status-message" data-msg></div>
+    <div class="actions"><button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button><button class="btn btn-danger" value="ok">Remove</button></div>
+  </form>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/download.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/nav.js"></script>
 </body>
 </html>

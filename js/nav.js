@@ -1,749 +1,229 @@
 ﻿(function () {
-  function detectFallbackContext() {
-    return {
-      id: 'physicx', name: 'PhysicX', science: 'Physics', base: '',
-      relativeRoot: '/', logoPath: '/assets/icon/logo.png',
-      route: (page) => `/${String(page || '').replace(/^\/+/, '')}`,
-      brandHtml: 'Physic<span>X</span>'
-    };
-  }
-
-  const app = window.APP_CONTEXT || detectFallbackContext();
+  // One header and footer for every page, so links and sign-in state stay consistent.
+  const app = window.APP_CONTEXT || {
+    id: 'physicx', name: 'PhysicX', base: '', brandHtml: 'Physic<b>X</b>',
+    logoPath: '/assets/icon/logo.png', route: (page) => `/${String(page || '').replace(/^\/+/, '')}`
+  };
   const route = app.route;
   const TOKEN_KEY = `${app.id}_jwt`;
   const EMAIL_KEY = `${app.id}_user_email`;
-  const ecosystemLinks = Object.freeze({
+  const community = {
     rudrax: 'https://kesab333.github.io/RudraX_Official/',
-    feedback: 'https://kesab333.github.io/Feedback_form-for-RudraX/',
-    community: 'https://kesab333.github.io/RudraX_community/'
+    community: 'https://kesab333.github.io/RudraX_community/',
+    feedback: 'https://kesab333.github.io/Feedback_form-for-RudraX/'
+  };
+
+  const links = {
+    home: route('index.html'),
+    features: route('index.html#features'),
+    download: route('index.html#download'),
+    gallery: route('gallery/gallery.html'),
+    pricing: route('pricing.html'),
+    docs: route('docs/documentation.html'),
+    about: route('about/about.html'),
+    contact: route('contacts/contact.html'),
+    login: route('login.html'),
+    register: route('register.html'),
+    dashboard: route('dashboard.html')
+  };
+  const primary = [
+    ['Features', links.features],
+    ['Gallery', links.gallery],
+    ['Pricing', links.pricing],
+    ['Docs', links.docs],
+    ['Contact', links.contact]
+  ];
+
+  const escapeHtml = (value) => String(value || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const session = () => ({
+    token: sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || '',
+    email: sessionStorage.getItem(EMAIL_KEY) || localStorage.getItem(EMAIL_KEY) || ''
   });
-  const hoverSelector = 'a, button, input, textarea, select, .btn, .card, .feature-card, .preview-card, .suite-card, .req-card, .why-item, .mv-card, .pricing-card, .pricing-meta-card, .auth-card-panel, .auth-showcase, .dashboard-panel, .site-quick-panel__btn';
 
-  function canonicalPath(pathname) {
-    const trimmed = String(pathname || '').replace(/\/+$/, '');
-    if (!trimmed || trimmed.toLowerCase() === app.base.toLowerCase()) {
-      return route('index.html');
-    }
-    if (trimmed.toLowerCase() === route('docs/documentation.html').toLowerCase()) {
-      return route('docs/index.html');
-    }
-    if (trimmed.toLowerCase() === `${app.base.toLowerCase()}/docs`) {
-      return route('docs/index.html');
-    }
-    return trimmed;
-  }
-
-  function createAnchor(className, href, label) {
-    const link = document.createElement('a');
-    link.className = className;
-    link.href = href;
-    link.textContent = label;
-    return link;
-  }
-
-  function createMobileItem(node) {
-    const item = document.createElement('li');
-    item.className = 'nav-mobile-auth';
-    item.appendChild(node);
-    return item;
-  }
-
-  function rewriteHref(rawHref) {
-    if (!rawHref || rawHref === '#') return rawHref;
-    if (/^(https?:|mailto:|tel:|javascript:)/i.test(rawHref)) return rawHref;
-    if (/^\/(PhysicX|ChemistrY|MathematicX)\//.test(rawHref)) {
-      return rawHref.replace(/^\/(PhysicX|ChemistrY|MathematicX)\//, `${app.base}/`);
-    }
-    return rawHref;
-  }
-
-  function pageLinks() {
-    return {
-      home: `${app.relativeRoot}index.html`,
-      application: window.CONFIG?.APP_URL || '/app/',
-      pricing: `${app.relativeRoot}pricing.html`,
-      gallery: `${app.relativeRoot}gallery/gallery.html`,
-      features: `${app.relativeRoot}index.html#features`,
-      docs: `${app.relativeRoot}docs/documentation.html`,
-      about: `${app.relativeRoot}about/about.html`,
-      contact: `${app.relativeRoot}contacts/contact.html`,
-      download: `${app.relativeRoot}index.html#download-section`,
-      success: `${app.relativeRoot}success.html`,
-      verify: `${app.relativeRoot}verify-otp.html`,
-      reset: `${app.relativeRoot}reset-password.html`,
-      register: `${app.relativeRoot}register.html`,
-      login: `${app.relativeRoot}login.html`,
-      dashboard: `${app.relativeRoot}dashboard.html`,
-      forgot: `${app.relativeRoot}forgot-password.html`,
-      rudrax: ecosystemLinks.rudrax,
-      feedback: ecosystemLinks.feedback,
-      community: ecosystemLinks.community
-    };
-  }
-
-  function isHomePage() {
-    const path = String(window.location.pathname || '').replace(/\\/g, '/').toLowerCase();
-    return path === `${app.base.toLowerCase()}/` || path === `${app.base.toLowerCase()}/index.html`;
-  }
-
-  function renderPrimaryNavigation() {
-    const navLinks = document.getElementById('nav-links');
-    if (!navLinks) return;
-
-    const links = pageLinks();
-    const items = [
-      { label: 'Home', href: links.home },
-      { label: 'Open App', href: links.application },
-      { label: 'Pricing', href: links.pricing },
-      { label: 'Gallery', href: links.gallery },
-      { label: 'Features', href: links.features },
-      { label: 'Documentation', href: links.docs },
-      { label: 'About', href: links.about },
-      { label: 'Contact', href: links.contact }
-    ];
-
-    navLinks.replaceChildren();
-    items.forEach((item) => {
-      const listItem = document.createElement('li');
-      const link = createAnchor(item.className || '', item.href, item.label);
-      if (item.external) {
-        link.target = '_blank';
-        link.rel = 'noopener';
-      }
-      listItem.appendChild(link);
-      navLinks.appendChild(listItem);
+  function signOut() {
+    [localStorage, sessionStorage].forEach((storage) => {
+      storage.removeItem(TOKEN_KEY);
+      storage.removeItem(EMAIL_KEY);
+      storage.removeItem(`${app.id}_token_expires_at`);
     });
+    window.location.href = links.login;
   }
 
-  function syncBranding() {
-    const links = pageLinks();
-
-    document.querySelectorAll('.nav-logo').forEach((logo) => {
-      logo.setAttribute('href', links.home);
-      logo.setAttribute('aria-label', `${app.name} Home`);
-    });
-
-    document.querySelectorAll('.nav-logo img').forEach((img) => {
-      img.setAttribute('src', app.logoPath);
-      img.setAttribute('alt', `${app.name} Logo`);
-    });
-
-    document.querySelectorAll('.nav-logo-text').forEach((node) => {
-      node.innerHTML = app.brandHtml;
-    });
-
-    document.querySelectorAll('a[href]').forEach((anchor) => {
-      const href = anchor.getAttribute('href');
-      const rewritten = rewriteHref(href);
-      if (rewritten !== href) {
-        anchor.setAttribute('href', rewritten);
-      }
-    });
-
-    const labelMap = {
-      home: links.home,
-      main: links.rudrax,
-      pricing: links.pricing,
-      gallery: links.gallery,
-      features: links.features,
-      documentation: links.docs,
-      about: links.about,
-      contact: links.contact,
-      community: links.community,
-      feedback: links.feedback,
-      rudrax: links.rudrax,
-      download: links.download,
-      success: links.success,
-      'verify otp': links.verify,
-      'reset password': links.reset,
-      'create account': links.register,
-      login: links.login,
-      dashboard: links.dashboard,
-      'forgot password': links.forgot,
-      'open dashboard': links.dashboard
-    };
-
-    renderPrimaryNavigation();
-
-    document.querySelectorAll('.nav-links a, footer a').forEach((anchor) => {
-      const key = anchor.textContent.trim().toLowerCase();
-      if (labelMap[key]) {
-        anchor.setAttribute('href', labelMap[key]);
-        if (key === 'main' || key === 'community' || key === 'feedback' || key === 'rudrax') {
-          anchor.setAttribute('target', '_blank');
-          anchor.setAttribute('rel', 'noopener');
-        }
-      }
-    });
-
-    if (document.title.includes('PhysicX') && app.name !== 'PhysicX') {
-      document.title = document.title.replace(/PhysicX/g, app.name);
-    }
+  function currentPath() {
+    return String(window.location.pathname || '').replace(/\/+$/, '').toLowerCase() || '/';
   }
 
-  function addAuthActions() {
-    const navInner = document.querySelector('.nav-inner');
-    const navLinks = document.getElementById('nav-links');
-    if (!navInner || !navLinks) return;
+  function buildHeader() {
+    document.querySelectorAll('nav.site-nav, header.site-header').forEach((node) => node.remove());
+    const { token, email } = session();
+    const initials = (email.split('@')[0] || app.name).slice(0, 2).toUpperCase();
+    const navItems = primary.map(([label, href]) => {
+      const active = href.split('#')[0].toLowerCase() === currentPath() && !href.includes('#');
+      return `<li><a href="${href}"${active ? ' class="active" aria-current="page"' : ''}>${label}</a></li>`;
+    }).join('');
 
-    navInner.querySelectorAll('.nav-actions').forEach((node) => node.remove());
-    navLinks.querySelectorAll('.nav-mobile-auth').forEach((node) => node.remove());
+    const actions = token
+      ? `<div class="account-menu">
+           <button class="avatar-btn" type="button" aria-haspopup="menu" aria-expanded="false" data-account-toggle>
+             <span class="avatar">${escapeHtml(initials)}</span><span class="btn-label">Account</span>
+           </button>
+           <div class="dropdown" role="menu" data-account-menu>
+             <div class="dropdown__email">${escapeHtml(email || 'Signed in')}</div>
+             <a role="menuitem" href="${links.dashboard}">Dashboard</a>
+             <a role="menuitem" href="${links.dashboard}#security">Security</a>
+             <a role="menuitem" href="${links.dashboard}#billing">Billing</a>
+             <button role="menuitem" type="button" data-sign-out>Sign out</button>
+           </div>
+         </div>`
+      : `<a class="btn btn-ghost hide-mobile" href="${links.login}">Sign in</a>
+         <a class="btn btn-primary hide-mobile" href="${links.register}">Start free trial</a>`;
 
-    const token = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || '';
-    const storedEmail = sessionStorage.getItem(EMAIL_KEY) || localStorage.getItem(EMAIL_KEY) || '';
-    const navActions = document.createElement('div');
-    navActions.className = 'nav-actions';
-    const links = pageLinks();
+    const mobile = token
+      ? `<a href="${links.dashboard}">Dashboard</a><button class="btn btn-secondary" type="button" data-sign-out>Sign out</button>`
+      : `<a href="${links.login}">Sign in</a><a class="btn btn-primary" href="${links.register}">Start free trial</a>`;
 
-    if (token) {
-      const chip = document.createElement('span');
-      chip.className = 'nav-auth-chip';
-      chip.textContent = storedEmail || 'Authenticated';
-
-      const dashboardLink = createAnchor('nav-auth-link', links.dashboard, 'Dashboard');
-      const logoutButton = document.createElement('button');
-      logoutButton.type = 'button';
-      logoutButton.className = 'nav-auth-button';
-      logoutButton.textContent = 'Logout';
-      logoutButton.addEventListener('click', () => {
-        [localStorage, sessionStorage].forEach((storage) => {
-          storage.removeItem(TOKEN_KEY);
-          storage.removeItem(EMAIL_KEY);
-          storage.removeItem(`${app.id}_token_expires_at`);
-        });
-        localStorage.removeItem(EMAIL_KEY);
-        window.location.href = links.login;
-      });
-
-      navActions.append(chip, dashboardLink, logoutButton);
-      navLinks.append(
-        createMobileItem(createAnchor('', links.dashboard, 'Dashboard')),
-        createMobileItem((() => {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.textContent = 'Logout';
-          button.addEventListener('click', () => {
-            [localStorage, sessionStorage].forEach((storage) => {
-          storage.removeItem(TOKEN_KEY);
-          storage.removeItem(EMAIL_KEY);
-          storage.removeItem(`${app.id}_token_expires_at`);
-        });
-            localStorage.removeItem(EMAIL_KEY);
-            window.location.href = links.login;
-          });
-          return button;
-        })())
-      );
-    } else {
-      navActions.append(
-        createAnchor('nav-auth-link', links.login, 'Login'),
-        createAnchor('nav-auth-button', links.register, 'Start Free Trial')
-      );
-
-      navLinks.append(
-        createMobileItem(createAnchor('', links.login, 'Login')),
-        createMobileItem(createAnchor('', links.register, 'Start Free Trial'))
-      );
-    }
-
-    const hamburger = document.getElementById('nav-hamburger');
-    navInner.insertBefore(navActions, hamburger || null);
-  }
-
-  function ensureFooterEcosystem() {
-    const links = pageLinks();
-    document.querySelectorAll('footer').forEach((footer) => {
-      if (footer.querySelector('.footer-ecosystem')) return;
-
-      const row = document.createElement('div');
-      row.className = 'footer-ecosystem';
-      row.innerHTML = `
-        <span class="footer-ecosystem-label">RudraX Ecosystem</span>
-        <div class="footer-ecosystem-links">
-          <a href="${links.rudrax}" target="_blank" rel="noopener">RudraX</a>
-          <a href="${links.community}" target="_blank" rel="noopener">Community</a>
-          <a href="${links.feedback}" target="_blank" rel="noopener">Feedback</a>
+    const header = document.createElement('header');
+    header.className = 'site-header';
+    header.innerHTML = `
+      <div class="container site-header__inner">
+        <a class="brand" href="${links.home}" aria-label="${app.name} home">
+          <img src="${app.logoPath}" alt="" width="30" height="30"><span>${app.brandHtml}</span>
+        </a>
+        <nav aria-label="Main"><ul class="nav">${navItems}</ul></nav>
+        <div class="header-actions">
+          ${actions}
+          <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
         </div>
-      `;
-
-      const container = footer.querySelector('.container') || footer;
-      const footerBottom = footer.querySelector('.footer-bottom');
-      if (footerBottom && footerBottom.parentElement === container) {
-        container.insertBefore(row, footerBottom);
-      } else {
-        container.appendChild(row);
-      }
-    });
-  }
-
-  function ensureQuickPanel() {
-    if (document.querySelector('.site-quick-panel')) return;
-
-    const links = pageLinks();
-    const iconMarkup = {
-      download: `
-        <svg class="site-quick-panel__icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 4v10"></path>
-          <path d="m8 10 4 4 4-4"></path>
-          <path d="M5 18h14"></path>
-        </svg>
-      `,
-      community: `
-        <svg class="site-quick-panel__icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="10" cy="7" r="3"></circle>
-          <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-          <path d="M16 4.13a4 4 0 0 1 0 7.75"></path>
-        </svg>
-      `,
-      feedback: `
-        <svg class="site-quick-panel__icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-          <path d="M8 9h8"></path>
-          <path d="M8 13h5"></path>
-        </svg>
-      `
-    };
-
-    const items = [
-      { label: 'Download', href: links.download, icon: iconMarkup.download, className: 'is-download' },
-      { divider: true },
-      { label: 'Community', href: links.community, icon: iconMarkup.community, external: true },
-      { label: 'Feedback', href: links.feedback, icon: iconMarkup.feedback, external: true }
-    ];
-
-    const panel = document.createElement('div');
-    panel.className = 'site-quick-panel';
-    panel.setAttribute('aria-label', `${app.name} quick links`);
-
-    items.forEach((item) => {
-      if (item.divider) {
-        const divider = document.createElement('div');
-        divider.className = 'site-quick-panel__divider';
-        divider.setAttribute('aria-hidden', 'true');
-        panel.appendChild(divider);
-        return;
-      }
-
-      const anchor = document.createElement('a');
-      anchor.className = `site-quick-panel__btn ${item.className || ''}`.trim();
-      anchor.href = item.href;
-      anchor.setAttribute('aria-label', item.label);
-      anchor.innerHTML = `${item.icon}<span class="site-quick-panel__tooltip">${item.label}</span>`;
-      if (item.external) {
-        anchor.target = '_blank';
-        anchor.rel = 'noopener';
-      }
-      panel.appendChild(anchor);
-    });
-
-    document.body.appendChild(panel);
-  }
-
-  function normalizeTextArtifacts() {
-    const replacements = [
-      [/â€”/g, ' - '],
-      [/â€“/g, '-'],
-      [/â€¦/g, '...'],
-      [/â†’/g, '->'],
-      [/Â·/g, ' · '],
-      [/Â©/g, '©'],
-      [/Î±/g, 'alpha'],
-      [/ðŸ“–\s*/g, ''],
-      [/ðŸ”§\s*/g, ''],
-      [/ðŸ“š|ðŸ“Š|ðŸŽ¨/g, ''],
-      [/â“\s*/g, ''],
-      [/âœ•/g, 'x'],
-      [/â—Ž|â—ˆ|â—‡/g, 'o'],
-      [/Â/g, '']
-    ];
-
-    function clean(text, trimEdges) {
-      let next = String(text || '');
-      replacements.forEach(([pattern, value]) => {
-        next = next.replace(pattern, value);
-      });
-      next = next.replace(/[ \t]{2,}/g, ' ');
-      return trimEdges ? next.trim() : next;
-    }
-
-    document.title = clean(document.title, true);
-
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode(node) {
-        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-        if (!node.parentElement) return NodeFilter.FILTER_REJECT;
-        if (['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(node.parentElement.tagName)) {
-          return NodeFilter.FILTER_REJECT;
-        }
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-
-    let current = walker.nextNode();
-    while (current) {
-      const cleaned = clean(current.nodeValue, false);
-      if (cleaned !== current.nodeValue) {
-        current.nodeValue = cleaned;
-      }
-      current = walker.nextNode();
-    }
-
-    document.querySelectorAll('[title], [placeholder], [aria-label], [alt], [value]').forEach((node) => {
-      ['title', 'placeholder', 'aria-label', 'alt', 'value'].forEach((attribute) => {
-        if (!node.hasAttribute(attribute)) return;
-        const cleaned = clean(node.getAttribute(attribute), true);
-        if (cleaned !== node.getAttribute(attribute)) {
-          node.setAttribute(attribute, cleaned);
-        }
-      });
-    });
-  }
-
-  function ensureIndexLoader() {
-    if (!isHomePage() || document.getElementById('site-loader')) return;
-
-    const loader = document.createElement('div');
-    loader.className = 'site-loader';
-    loader.id = 'site-loader';
-    loader.style.backgroundImage = `url("${app.logoPath}")`;
-    loader.innerHTML = `
-      <div class="site-loader__panel">
-        <div class="site-loader__brand">${app.brandHtml}</div>
-        <div class="site-loader__bar-wrap">
-          <div class="site-loader__bar" id="site-loader-bar"></div>
-        </div>
-        <div class="site-loader__text">INITIALIZING ${app.name.toUpperCase()}<span class="site-loader__blink">_</span></div>
       </div>
-    `;
-    document.body.prepend(loader);
+      <div class="mobile-menu" id="mobile-menu">
+        ${primary.map(([label, href]) => `<a href="${href}">${label}</a>`).join('')}
+        ${mobile}
+      </div>`;
+    document.body.prepend(header);
 
-    const bar = loader.querySelector('#site-loader-bar');
-    let progress = 0;
-    const timer = window.setInterval(() => {
-      progress += Math.random() * 18;
-      if (progress >= 100) {
-        progress = 100;
-        window.clearInterval(timer);
-        window.setTimeout(() => loader.classList.add('is-hidden'), 260);
-        window.setTimeout(() => loader.remove(), 920);
-      }
-      if (bar) {
-        bar.style.width = `${progress}%`;
-      }
-    }, 110);
-  }
-
-  function highlightActiveLink() {
-    const currentPage = canonicalPath(window.location.pathname);
-    document.querySelectorAll('.nav-links a').forEach((anchor) => {
-      const href = (anchor.getAttribute('href') || '').split('#')[0];
-      if (!href || href === '#') return;
-
-      const targetPath = canonicalPath(new URL(anchor.href, window.location.origin).pathname);
-      if (targetPath === currentPage) {
-        anchor.classList.add('active');
-      }
+    const menuButton = header.querySelector('.menu-btn');
+    const mobileMenu = header.querySelector('.mobile-menu');
+    menuButton.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
     });
+    mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+
+    const toggle = header.querySelector('[data-account-toggle]');
+    const menu = header.querySelector('[data-account-menu]');
+    if (toggle && menu) {
+      toggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const open = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', () => { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); });
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape') menu.classList.remove('open'); });
+    }
+    header.querySelectorAll('[data-sign-out]').forEach((button) => button.addEventListener('click', signOut));
+
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 4);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
-  function bindNavigation() {
-    const nav = document.querySelector('.site-nav');
-    if (nav) {
-      const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    }
-
-    const hamburger = document.getElementById('nav-hamburger');
-    const navLinks = document.getElementById('nav-links');
-    if (hamburger && navLinks) {
-      hamburger.addEventListener('click', () => {
-        const open = navLinks.classList.toggle('open');
-        hamburger.setAttribute('aria-expanded', String(open));
-      });
-
-      navLinks.querySelectorAll('a, button').forEach((node) => {
-        node.addEventListener('click', () => navLinks.classList.remove('open'));
-      });
-
-      document.addEventListener('click', (event) => {
-        if (!hamburger.contains(event.target) && !navLinks.contains(event.target)) {
-          navLinks.classList.remove('open');
-        }
-      });
-    }
+  function buildFooter() {
+    if (document.body.dataset.footer === 'none') return;
+    document.querySelectorAll('footer.site-footer').forEach((node) => node.remove());
+    const { token } = session();
+    const footer = document.createElement('footer');
+    footer.className = 'site-footer';
+    footer.innerHTML = `
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-about">
+            <a class="brand" href="${links.home}"><img src="${app.logoPath}" alt="" width="28" height="28"><span>${app.brandHtml}</span></a>
+            <p>Interactive physics simulations for Windows.</p>
+          </div>
+          <div class="footer-col"><h5>Product</h5><ul>
+            <li><a href="${links.features}">Features</a></li>
+            <li><a href="${links.gallery}">Gallery</a></li>
+            <li><a href="${links.pricing}">Pricing</a></li>
+            <li><a href="${links.download}">Download</a></li>
+          </ul></div>
+          <div class="footer-col"><h5>Help</h5><ul>
+            <li><a href="${links.docs}">Documentation</a></li>
+            <li><a href="${links.contact}">Contact</a></li>
+            <li><a href="${links.about}">About</a></li>
+          </ul></div>
+          <div class="footer-col"><h5>Account</h5><ul>
+            ${token
+              ? `<li><a href="${links.dashboard}">Dashboard</a></li><li><a href="${links.dashboard}#security">Security</a></li>`
+              : `<li><a href="${links.login}">Sign in</a></li><li><a href="${links.register}">Create account</a></li>`}
+            <li><a href="${community.community}" target="_blank" rel="noopener">Community</a></li>
+            <li><a href="${community.feedback}" target="_blank" rel="noopener">Feedback</a></li>
+          </ul></div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; ${new Date().getFullYear()} ${app.name}. Part of <a href="${community.rudrax}" target="_blank" rel="noopener">RudraX</a>.</span>
+          <span>Made in India</span>
+        </div>
+      </div>`;
+    document.body.appendChild(footer);
   }
 
   function bindReveal() {
+    const nodes = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) {
-      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+      nodes.forEach((el) => el.classList.add('visible'));
       return;
     }
-
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    }, { threshold: 0.1 });
+    nodes.forEach((el) => observer.observe(el));
   }
 
-  function ensureThemeShell() {
-    document.body.classList.add('theme-ready');
-    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const coarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    if (coarsePointer) {
-      document.body.classList.add('cursor-native');
-    }
-
-    if (!document.querySelector('.theme-shell')) {
-      const shell = document.createElement('div');
-      shell.className = 'theme-shell';
-      shell.setAttribute('aria-hidden', 'true');
-      shell.innerHTML = `
-        <canvas class="theme-particles" id="theme-particles"></canvas>
-        <div class="theme-grid-overlay"></div>
-        <div class="theme-logo-wrap"><img class="theme-logo-bg" src="${app.logoPath}" alt=""></div>
-      `;
-      document.body.prepend(shell);
-    }
-
-    if (!coarsePointer) {
-      if (!document.getElementById('cur-dot')) {
-        const dot = document.createElement('div');
-        dot.className = 'cursor-dot';
-        dot.id = 'cur-dot';
-        document.body.appendChild(dot);
-      }
-      if (!document.getElementById('cur-ring')) {
-        const ring = document.createElement('div');
-        ring.className = 'cursor-ring';
-        ring.id = 'cur-ring';
-        document.body.appendChild(ring);
-      }
-    }
-
-    if (!prefersReducedMotion) {
-      initParticles();
-      initCounters();
-      initRoadmapBounces();
-    }
-    if (!coarsePointer) {
-      initCursor();
-    }
-    initTiltCards(prefersReducedMotion);
-  }
-
-  function initCursor() {
-    const dot = document.getElementById('cur-dot');
-    const ring = document.getElementById('cur-ring');
-    if (!dot || !ring) return;
-
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let ringX = mouseX;
-    let ringY = mouseY;
-
-    document.addEventListener('mousemove', (event) => {
-      mouseX = event.clientX;
-      mouseY = event.clientY;
-      dot.style.left = `${mouseX}px`;
-      dot.style.top = `${mouseY}px`;
-    }, { passive: true });
-
-    document.addEventListener('mousedown', () => dot.classList.add('clicking'));
-    document.addEventListener('mouseup', () => dot.classList.remove('clicking'));
-
-    function bindHoverState(node) {
-      node.addEventListener('mouseenter', () => ring.classList.add('hovered'));
-      node.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
-    }
-
-    document.querySelectorAll(hoverSelector).forEach(bindHoverState);
-
-    function animate() {
-      ringX += (mouseX - ringX) * 0.14;
-      ringY += (mouseY - ringY) * 0.14;
-      ring.style.left = `${ringX}px`;
-      ring.style.top = `${ringY}px`;
-      window.requestAnimationFrame(animate);
-    }
-
-    animate();
-  }
-
-  function initParticles() {
-    const canvas = document.getElementById('theme-particles');
-    if (!canvas) return;
-    const context = canvas.getContext('2d');
-    if (!context) return;
-
-    let width = 0;
-    let height = 0;
-    let particles = [];
-    const styles = getComputedStyle(document.documentElement);
-    const primary = styles.getPropertyValue('--particle-primary-rgb').trim() || '37,99,235';
-    const secondary = styles.getPropertyValue('--particle-secondary-rgb').trim() || '6,182,212';
-
-    function resize() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = width;
-      canvas.height = height;
-      const count = Math.min(110, Math.max(36, Math.floor((width * height) / 14500)));
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.28,
-        vy: (Math.random() - 0.5) * 0.28,
-        r: Math.random() * 2 + 0.8,
-        a: Math.random() * 0.45 + 0.12,
-        color: Math.random() > 0.45 ? primary : secondary
-      }));
-    }
-
-    function draw() {
-      context.clearRect(0, 0, width, height);
-      particles.forEach((particle) => {
-        particle.x += particle.vx;
-        particle.y += particle.vy;
-
-        if (particle.x < -20) particle.x = width + 20;
-        if (particle.x > width + 20) particle.x = -20;
-        if (particle.y < -20) particle.y = height + 20;
-        if (particle.y > height + 20) particle.y = -20;
-
-        context.beginPath();
-        context.arc(particle.x, particle.y, particle.r, 0, Math.PI * 2);
-        context.fillStyle = `rgba(${particle.color}, ${particle.a})`;
-        context.fill();
+  function bindPasswordToggles() {
+    document.querySelectorAll('input[type="password"][data-toggle]').forEach((input) => {
+      if (input.parentElement.classList.contains('password-wrap')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'password-wrap';
+      input.parentNode.insertBefore(wrap, input);
+      wrap.appendChild(input);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'password-toggle';
+      button.textContent = 'Show';
+      button.setAttribute('aria-label', 'Show password');
+      button.addEventListener('click', () => {
+        const hidden = input.type === 'password';
+        input.type = hidden ? 'text' : 'password';
+        button.textContent = hidden ? 'Hide' : 'Show';
+        button.setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
       });
-
-      for (let index = 0; index < particles.length; index += 1) {
-        for (let inner = index + 1; inner < particles.length; inner += 1) {
-          const dx = particles[index].x - particles[inner].x;
-          const dy = particles[index].y - particles[inner].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 128) {
-            context.beginPath();
-            context.moveTo(particles[index].x, particles[index].y);
-            context.lineTo(particles[inner].x, particles[inner].y);
-            context.strokeStyle = `rgba(${primary}, ${0.06 * (1 - dist / 128)})`;
-            context.lineWidth = 0.6;
-            context.stroke();
-          }
-        }
-      }
-
-      window.requestAnimationFrame(draw);
-    }
-
-    window.addEventListener('resize', resize, { passive: true });
-    resize();
-    draw();
-  }
-
-  function initTiltCards(reducedMotion) {
-    const selector = [
-      '.card',
-      '.feature-card',
-      '.preview-card',
-      '.suite-card',
-      '.req-card',
-      '.why-item',
-      '.mv-card',
-      '.pricing-card',
-      '.pricing-meta-card',
-      '.auth-card-panel',
-      '.auth-showcase',
-      '.dashboard-panel'
-    ].join(',');
-
-    document.querySelectorAll(selector).forEach((card) => {
-      if (card.closest('.contact-grid') || card.closest('.support-inner')) return;
-      card.classList.add('theme-tilt-target');
-      if (card.dataset.tiltBound === '1' || reducedMotion) return;
-      card.dataset.tiltBound = '1';
-      const tiltAmount = 6;
-
-      card.addEventListener('mousemove', (event) => {
-        const rect = card.getBoundingClientRect();
-        const rotateX = ((event.clientY - rect.top - rect.height / 2) / (rect.height / 2)) * -tiltAmount;
-        const rotateY = ((event.clientX - rect.left - rect.width / 2) / (rect.width / 2)) * tiltAmount;
-        card.style.transform = `perspective(960px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px) scale(1.01)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
+      wrap.appendChild(button);
     });
   }
 
-  function initCounters() {
-    if (!('IntersectionObserver' in window)) return;
-
-    function countUp(node, target, suffix) {
-      let current = 0;
-      const step = target / 56;
-      const timer = window.setInterval(() => {
-        current += step;
-        if (current >= target) {
-          current = target;
-          window.clearInterval(timer);
-        }
-        node.textContent = `${Math.floor(current)}${suffix}`;
-      }, 16);
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const value = entry.target.querySelector('.hero-metric-val');
-        if (!value || value.dataset.counted) return;
-        value.dataset.counted = '1';
-        const raw = value.textContent.trim();
-        const number = parseInt(raw, 10);
-        if (!Number.isNaN(number) && number > 1) {
-          countUp(value, number, raw.replace(String(number), ''));
-        }
-      });
-    }, { threshold: 0.45 });
-
-    document.querySelectorAll('.hero-metric').forEach((node) => observer.observe(node));
-  }
-
-  function initRoadmapBounces() {
-    if (!('IntersectionObserver' in window)) return;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const node = entry.target.querySelector('.rm-node');
-        if (node) {
-          node.style.transition = 'transform 0.5s cubic-bezier(0.16,1,0.3,1)';
-          node.style.transform = 'scale(1.16)';
-          window.setTimeout(() => { node.style.transform = ''; }, 420);
-        }
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.6 });
-
-    document.querySelectorAll('.rm-item').forEach((item) => observer.observe(item));
+  function rewriteRootLinks() {
+    // Pages write links from the site root (/pricing.html); add the GitHub Pages prefix when needed.
+    if (!app.base) return;
+    document.querySelectorAll('a[href^="/"]').forEach((anchor) => {
+      const href = anchor.getAttribute('href');
+      if (!href.startsWith('//') && !href.startsWith(`${app.base}/`)) anchor.setAttribute('href', `${app.base}${href}`);
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    normalizeTextArtifacts();
-    syncBranding();
-    addAuthActions();
-    ensureFooterEcosystem();
-    ensureQuickPanel();
-    highlightActiveLink();
-    bindNavigation();
+    rewriteRootLinks();
+    buildHeader();
+    buildFooter();
     bindReveal();
-    ensureThemeShell();
-    ensureIndexLoader();
+    bindPasswordToggles();
   });
+
+  window.PHYSICX_SITE = { signOut, links };
 })();

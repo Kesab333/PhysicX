@@ -207,7 +207,7 @@
       const release = withSubmitState(form, 'Creating account...');
       const result = await apiRequest('/register', {
         method: 'POST',
-        body: { email, password }
+        body: { email, password, display_name: String(form.displayName?.value || '').trim() }
       });
       release();
 

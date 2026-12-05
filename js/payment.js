@@ -108,7 +108,13 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const email = document.getElementById('pricing-email');
-    if (email) email.textContent = auth.getStoredEmail() || 'Not signed in';
+    if (email) {
+      const stored = auth.getStoredEmail();
+      const line = email.closest('.account-line');
+      if (stored) email.textContent = stored;
+      else if (line) line.textContent = 'You will be asked to sign in before checkout.';
+      else email.textContent = 'Not signed in';
+    }
     if (document.body.dataset.page === 'payment-success') void runSuccessFlow();
   });
   window.buyPlan = buyPlan;

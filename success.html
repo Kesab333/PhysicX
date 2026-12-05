@@ -1,65 +1,29 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Payment Status - PhysicX</title>
-  <meta name="description" content="Check server-confirmed payment and license status." />
-  <link rel="icon" type="image/png" href="assets/icon/logo.png" />
-  <link rel="stylesheet" href="shared.css" />
-  <link rel="stylesheet" href="auth.css" />
-  <style>
-    .success-shell {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 6rem 1.25rem 3rem;
-      background:
-        radial-gradient(circle at top, rgba(34, 197, 94, 0.12), transparent 35%),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    }
-    .success-card {
-      width: min(640px, 100%);
-      padding: 2rem;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid var(--clr-border);
-      border-radius: var(--radius-2xl);
-      box-shadow: var(--shadow-lg);
-      text-align: center;
-    }
-    .success-card h1 {
-      margin: 0.9rem 0 0.8rem;
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.05;
-    }
-    .success-card p {
-      color: var(--clr-text-3);
-      line-height: 1.7;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment — PhysicX</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="assets/icon/logo.png">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="auth.css">
 </head>
-<body data-page="payment-success">
-  <main class="success-shell">
-    <section class="success-card reveal">
-      <span class="badge badge-blue" data-payment-badge>Payment status</span>
-      <h1>Thank you for choosing PhysicX.</h1>
-      <div id="success-message" class="status-message status-info show" style="margin-top:1rem;">
-        Verifying your paid license...
-      </div>
-      <p id="success-detail">
-        Checking the payment status recorded by PhysicX. Only a server-confirmed order is marked paid.
-      </p>
-      <div style="display:flex; justify-content:center; gap:0.9rem; flex-wrap:wrap; margin-top:1.5rem;">
-        <a class="btn btn-primary" href="/dashboard.html">Open dashboard now</a>
-        <a class="btn btn-secondary" href="/pricing.html">Back to pricing</a>
-      </div>
-    </section>
-  </main>
-
-  <script src="js/config.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/payment.js"></script>
-  <script src="js/nav.js"></script>
+<body data-footer="none" data-page="payment-success">
+<main class="auth-page">
+  <section class="auth-card">
+    <div class="auth-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+    <span class="badge badge-blue" data-payment-badge>Payment status</span>
+    <h1 style="margin-top:12px;">Thank you!</h1>
+    <div id="success-message" class="status-message status-info show">Checking your payment…</div>
+    <p id="success-detail" class="auth-sub"></p>
+    <a class="btn btn-primary btn-lg btn-block" href="dashboard.html#billing">Go to billing</a>
+    <p class="auth-alt"><a href="pricing.html">Back to pricing</a></p>
+  </section>
+</main>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/payment.js"></script>
+<script src="js/nav.js"></script>
 </body>
 </html>
-
