@@ -28,4 +28,50 @@
 .link-btn { background: none; border: 0; padding: 0; color: var(--accent); font-weight: 600; cursor: pointer; font-size: inherit; }
 .link-btn:hover { color: var(--accent-hover); }
 .link-btn:disabled { color: var(--muted); cursor: wait; }
-@media (max-width: 480px) { .auth-card { padding: 28px 20px 22px; border-radius: var(--radius-lg); } }
+
+/* Continue with another account */
+.oauth-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.oauth-btn { display: flex; align-items: center; justify-content: center; gap: 9px; height: 44px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.oauth-btn svg { width: 18px; height: 18px; flex: none; }
+.oauth-btn:hover:not(:disabled) { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37, 99, 235, .08); transform: translateY(-1px); }
+.oauth-btn:disabled { opacity: .55; cursor: default; }
+.oauth-btn.is-busy { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37, 99, 235, .12); }
+#oauth-message.show { margin-top: 12px; }
+.auth-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0 18px; color: var(--muted); font-size: .82rem; }
+.auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+/* Create an account: four steps */
+.auth-card--wide { max-width: 640px; }
+.signup-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; list-style: none; margin: 0 0 22px; padding: 0; counter-reset: step; }
+.signup-steps li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--radius); background: var(--bg-soft); color: var(--muted); font-size: .82rem; font-weight: 600; }
+.signup-steps li span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line-strong); font-size: .75rem; flex: none; }
+.signup-steps li[aria-current='step'] { background: var(--accent-soft); color: var(--accent); }
+.signup-steps li[aria-current='step'] span { background: var(--accent); border-color: var(--accent); color: #fff; }
+.signup-steps li.is-complete { color: var(--success); }
+.signup-steps li.is-complete span { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+#signup-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; animation: pop .2s var(--ease); }
+.role-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.role-option { position: relative; display: flex; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); cursor: pointer; transition: border-color .15s, background .15s; }
+.role-option input { position: absolute; opacity: 0; pointer-events: none; }
+.role-option span { display: grid; gap: 2px; }
+.role-option strong { font-size: .95rem; color: var(--text); }
+.role-option small { color: var(--muted); font-size: .82rem; }
+.role-option.is-selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent) inset; }
+.role-option:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.signup-role-label { margin: 0 0 14px; font-weight: 700; color: var(--accent); }
+.field label .optional, .field-label small { margin-left: 8px; font-weight: 500; color: var(--muted); font-size: .78rem; }
+.topic-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.topic-option { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 1px solid var(--line-strong); border-radius: 999px; cursor: pointer; font-size: .9rem; font-weight: 500; transition: border-color .15s, background .15s; }
+.topic-option input { accent-color: var(--accent); }
+.topic-option.is-selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.signup-review { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 16px; }
+.signup-review div { padding: 10px 12px; border-radius: var(--radius); background: var(--bg-soft); min-width: 0; }
+.signup-review dt { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.signup-review dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.signup-nav { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+.signup-nav [data-back] { margin-right: auto; }
+@media (max-width: 560px) {
+  .signup-steps { grid-template-columns: repeat(2, 1fr); }
+  .role-grid, .signup-review, .field-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) { .auth-card { padding: 28px 20px 22px; border-radius: var(--radius-lg); } .oauth-grid { grid-template-columns: 1fr; } }

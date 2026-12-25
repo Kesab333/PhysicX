@@ -11,23 +11,75 @@
 </head>
 <body data-footer="none">
 <main class="auth-page">
-  <section class="auth-card">
+  <section class="auth-card auth-card--wide">
     <div class="auth-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-    <h1>Create your account</h1>
-    <p>Get 7 days free. No card needed.</p>
-    <form id="register-form" novalidate>
-      <div class="field"><label for="register-name">Name</label><input id="register-name" name="displayName" type="text" autocomplete="name" maxlength="120"></div>
-      <div class="field"><label for="register-email">Email</label><input id="register-email" name="email" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="register-password">Password</label><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required data-toggle><span class="hint">At least 8 characters.</span></div>
-      <div class="field"><label for="register-confirm">Confirm password</label><input id="register-confirm" name="confirmPassword" type="password" autocomplete="new-password" required></div>
-      <div id="register-message" class="status-message" aria-live="polite"></div>
-      <button type="submit" class="btn btn-primary btn-lg btn-block">Create account</button>
+    <h1 id="signup-title" tabindex="-1">Create your account</h1>
+    <p id="signup-subtitle" class="auth-sub">Start with your role and account details. 7 days free, no card needed.</p>
+    <ol class="signup-steps" aria-label="Sign-up progress">
+      <li data-step-dot="0" aria-current="step"><span>1</span>Account</li>
+      <li data-step-dot="1"><span>2</span>Profile</li>
+      <li data-step-dot="2"><span>3</span>Preferences</li>
+      <li data-step-dot="3"><span>4</span>Review</li>
+    </ol>
+
+    <div data-oauth-area>
+      <div class="oauth-grid" role="group" aria-label="Continue with another account" data-oauth-buttons></div>
+      <div id="oauth-message" class="status-message" aria-live="polite"></div>
+      <div class="auth-divider"><span>or create an account with your email</span></div>
+    </div>
+
+    <form id="signup-form" novalidate>
+      <fieldset data-step="0">
+        <legend class="sr-only">Account</legend>
+        <div class="field"><span class="field-label">I am joining as a</span><div class="role-grid" data-roles></div></div>
+        <div class="field"><label for="signup-name" data-name-label>Full name</label><input id="signup-name" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Your full name"></div>
+        <div class="field"><label for="signup-email">Email address</label><input id="signup-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></div>
+        <div class="field-row">
+          <div class="field"><label for="signup-password">Password</label><input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required placeholder="At least 10 characters" data-toggle aria-describedby="signup-password-help"></div>
+          <div class="field"><label for="signup-confirm">Confirm password</label><input id="signup-confirm" name="confirm" type="password" autocomplete="new-password" maxlength="128" required placeholder="Repeat password"></div>
+        </div>
+        <p id="signup-password-help" class="hint">Use a passphrase of at least 10 characters. It goes only to the account service and is never saved in your profile.</p>
+      </fieldset>
+
+      <fieldset data-step="1" hidden>
+        <legend class="sr-only">Profile</legend>
+        <p class="signup-role-label" data-role-label></p>
+        <div class="field-row">
+          <div class="field"><label for="signup-country">Country / region</label><input id="signup-country" name="country" autocomplete="country-name" maxlength="80" required placeholder="e.g. India"></div>
+          <div class="field"><label for="signup-language">Preferred language</label><select id="signup-language" name="language" required></select></div>
+        </div>
+        <div data-role-fields></div>
+      </fieldset>
+
+      <fieldset data-step="2" hidden>
+        <legend class="sr-only">Preferences</legend>
+        <div class="field"><span class="field-label">Physics interests <small>Choose one or more</small></span><div class="topic-grid" data-topics></div></div>
+        <div class="field"><label for="signup-goal">Main goal</label><select id="signup-goal" name="goal" required></select></div>
+        <div class="field"><label for="signup-confidence" data-confidence-label>Confidence with physics</label><select id="signup-confidence" name="confidence" required></select></div>
+        <div class="field"><label for="signup-format">Preferred way to learn / teach</label><select id="signup-format" name="format" required></select></div>
+        <div class="field"><label for="signup-frequency">Expected usage</label><select id="signup-frequency" name="frequency" required></select></div>
+      </fieldset>
+
+      <fieldset data-step="3" hidden>
+        <legend class="sr-only">Review</legend>
+        <dl class="signup-review" data-review></dl>
+        <p class="hint">Create your account and verify your email with the code we send. Your profile and preferences are saved to your account, and PhysicX uses them the first time you sign in.</p>
+      </fieldset>
+
+      <div id="signup-message" class="status-message" aria-live="polite"></div>
+      <div class="signup-nav">
+        <button type="button" class="btn btn-secondary btn-lg" data-back hidden>Back</button>
+        <button type="submit" class="btn btn-primary btn-lg" data-next>Continue →</button>
+      </div>
     </form>
     <p class="auth-alt">Already have an account? <a href="login.html">Sign in</a></p>
+    <p class="auth-legal">Email verification is required before your first sign-in.</p>
   </section>
 </main>
 <script src="js/config.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/oauth.js"></script>
+<script src="js/signup.js"></script>
 <script src="js/nav.js"></script>
 </body>
 </html>

@@ -176,53 +176,7 @@
     };
   }
 
-  function bindRegisterForm() {
-    const form = document.getElementById('register-form');
-    const message = document.getElementById('register-message');
-    if (!form) return;
-
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      clearMessage(message);
-
-      const email = normalizeEmail(form.email.value);
-      const password = form.password.value;
-      const confirmPassword = form.confirmPassword.value;
-
-      if (!email) {
-        setMessage(message, 'error', 'Enter a valid email address.');
-        return;
-      }
-
-      if (!passwordLooksValid(password)) {
-        setMessage(message, 'error', 'Use at least 8 characters for your password.');
-        return;
-      }
-
-      if (password !== confirmPassword) {
-        setMessage(message, 'error', 'Password confirmation does not match.');
-        return;
-      }
-
-      const release = withSubmitState(form, 'Creating account...');
-      const result = await apiRequest('/register', {
-        method: 'POST',
-        body: { email, password, display_name: String(form.displayName?.value || '').trim() }
-      });
-      release();
-
-      if (!result.success) {
-        setMessage(message, 'error', result.message);
-        return;
-      }
-
-      storePendingEmail(email);
-      setMessage(message, 'success', result.message);
-      window.setTimeout(() => {
-        window.location.href = route('verify-otp.html');
-      }, 900);
-    });
-  }
+  // Creating an account lives in js/signup.js (register.html), the same four steps the PhysicX app had.
 
   function bindLoginForm() {
     const form = document.getElementById('login-form');
@@ -370,7 +324,6 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     hydratePendingEmail();
-    bindRegisterForm();
     bindLoginForm();
     bindForgotPasswordForm();
     bindResetPasswordForm();
