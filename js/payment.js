@@ -11,15 +11,35 @@
     document.querySelectorAll('[data-buy-plan]').forEach((button) => {
       button.disabled = busy;
       if (button.getAttribute('data-buy-plan') === plan) {
-        button.dataset.originalText = button.dataset.originalText || button.textContent;
-        button.textContent = busy ? 'Preparing checkout...' : button.dataset.originalText;
+        // The label is the page's own static markup, never user data.
+        button.dataset.originalHtml = button.dataset.originalHtml || button.innerHTML;
+        if (busy) button.textContent = 'Preparing checkout…'; else button.innerHTML = button.dataset.originalHtml;
       }
     });
   }
 
+  // Razorpay's script loads only when someone actually starts a checkout, never on page view.
+  let checkoutScript = null;
+  function loadCheckout() {
+    if (typeof window.Razorpay === 'function') return Promise.resolve();
+    if (checkoutScript) return checkoutScript;
+    checkoutScript = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      script.async = true;
+      script.referrerPolicy = 'strict-origin-when-cross-origin';
+      script.onload = () => resolve();
+      script.onerror = () => { checkoutScript = null; script.remove(); reject(new Error('Razorpay Checkout could not load. Check your connection and try again.')); };
+      document.head.appendChild(script);
+    });
+    return checkoutScript;
+  }
+
   async function buyPlan(plan) {
     const target = document.getElementById('pricing-message');
+    if (!['monthly', 'yearly'].includes(plan)) return;
     if (!auth.getToken()) {
+      sessionStorage.setItem(`${app.id}_after_login`, 'pricing.html');
       window.location.href = app.route('login.html');
       return;
     }
@@ -32,6 +52,7 @@
       if (!result.success) throw new Error(result.message);
       const order = result.data;
       if (!order.key_id || !order.order_id) throw new Error('Checkout configuration is incomplete. Please contact support.');
+      await loadCheckout();
       if (typeof window.Razorpay !== 'function') throw new Error('Razorpay Checkout could not load. Please try again.');
       const checkout = new window.Razorpay({
         key: order.key_id,
@@ -107,6 +128,9 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-buy-plan]').forEach((button) => {
+      button.addEventListener('click', () => buyPlan(button.getAttribute('data-buy-plan')));
+    });
     const email = document.getElementById('pricing-email');
     if (email) {
       const stored = auth.getStoredEmail();

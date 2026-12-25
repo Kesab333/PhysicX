@@ -1,501 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulation Gallery — PhysicX</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://physicx-api.onrender.com; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Simulation gallery — PhysicX</title>
+  <meta name="description" content="Real screens from PhysicX: projectile motion, photoelectric effect, Young's double slit, the Bohr atom, an electric motor, refraction, Ohm's law, the IoT Lab and more.">
   <link rel="icon" type="image/png" href="../assets/icon/logo.png">
-
-  <!-- Google Fonts: Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- PhysicX Design System -->
-  <link rel="stylesheet" href="../shared.css" />
-
-  <!-- Gallery-specific styles (scoped, non-overriding) -->
-  <style>
-    /* =============================================
-       GALLERY PAGE — SCOPED ADDITIONS ONLY
-       All base tokens come from shared.css
-    ============================================= */
-
-    /* ── Filter Bar ─────────────────────────────── */
-    .gallery-filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      justify-content: center;
-      margin: 2rem 0 2.5rem;
-    }
-
-    .gallery-filter-bar .btn {
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .gallery-filter-bar .btn.active {
-      background: var(--clr-accent);
-      color: #fff;
-      border-color: var(--clr-accent);
-      box-shadow: 0 2px 10px color-mix(in srgb, var(--clr-accent) 30%, transparent);
-    }
-
-    /* ── Preview Grid ────────────────────────────── */
-    .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .preview-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 560px) {
-      .preview-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* ── Preview Card ────────────────────────────── */
-    .preview-card {
-      background: var(--clr-bg);
-      border: 1px solid var(--clr-border);
-      border-radius: var(--radius-lg, 12px);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .preview-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md, 0 8px 24px rgba(0,0,0,0.1));
-    }
-
-    /* Screenshot area */
-    .preview-card__thumb {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16/9;
-      background: var(--clr-bg-soft);
-      overflow: hidden;
-      cursor: zoom-in;
-    }
-
-    .preview-card__thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .preview-card:hover .preview-card__thumb img {
-      transform: scale(1.04);
-    }
-
-    /* Zoom icon overlay */
-    .preview-card__zoom {
-      position: absolute;
-      inset: 0;
-      background: rgba(0,0,0,0.0);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.22s ease, background 0.22s ease;
-      pointer-events: none;
-    }
-
-    .preview-card__thumb:hover .preview-card__zoom {
-      opacity: 1;
-      background: rgba(0,0,0,0.18);
-    }
-
-    .preview-card__zoom svg {
-      color: #fff;
-      width: 32px;
-      height: 32px;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
-    }
-
-    /* Placeholder when no screenshot exists */
-    .preview-card__placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      color: var(--clr-text-muted, #94a3b8);
-    }
-
-    .preview-card__placeholder svg {
-      width: 40px;
-      height: 40px;
-      opacity: 0.4;
-    }
-
-    .preview-card__placeholder span {
-      font-size: 0.75rem;
-      opacity: 0.6;
-    }
-
-    /* Card body */
-    .preview-card__body {
-      padding: 1.125rem 1.25rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.625rem;
-      flex: 1;
-    }
-
-    .preview-card__meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .preview-card__title {
-      font-size: 0.975rem;
-      font-weight: 700;
-      line-height: 1.4;
-      color: var(--clr-text, #1e293b);
-      margin: 0;
-    }
-
-    .preview-card__desc {
-      font-size: 0.835rem;
-      line-height: 1.6;
-      color: var(--clr-text-muted, #64748b);
-      margin: 0;
-      flex: 1;
-    }
-
-      .preview-card__footer {
-      margin-top: 0.375rem;
-    }
-
-
-
-
-    /* ── Badge Variants ──────────────────────────── */
-    .badge-blue   { background: #dbeafe; color: #1d4ed8; }
-    .badge-green  { background: #dcfce7; color: #15803d; }
-    .badge-orange { background: #ffedd5; color: #c2410c; }
-    .badge-purple { background: #ede9fe; color: #6d28d9; }
-    .badge-teal   { background: #ccfbf1; color: #0f766e; }
-    .badge-rose   { background: #ffe4e6; color: #be123c; }
-    .badge-slate  { background: #f1f5f9; color: #475569; }
-
-    /* ── Empty State ─────────────────────────────── */
-    .gallery-empty {
-      grid-column: 1 / -1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      padding: 4rem 2rem;
-      text-align: center;
-    }
-
-    .gallery-empty svg {
-      width: 56px;
-      height: 56px;
-      color: var(--clr-text-muted, #94a3b8);
-      opacity: 0.5;
-    }
-
-    .gallery-empty p {
-      font-size: 1rem;
-      color: var(--clr-text-muted, #64748b);
-      margin: 0;
-    }
-
-    /* ── Results Count ───────────────────────────── */
-    .gallery-count {
-      font-size: 0.85rem;
-      color: var(--clr-text-muted, #64748b);
-      text-align: center;
-      margin-bottom: 1.5rem;
-    }
-
-    /* ── Modal ───────────────────────────────────── */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.55);
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      backdrop-filter: blur(3px);
-    }
-
-    .modal-overlay.open {
-      opacity: 1;
-      pointer-events: all;
-    }
-
-    .modal-box {
-  background: var(--clr-bg);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius-lg, 12px);
-  box-shadow: 0 24px 60px rgba(0,0,0,0.18);
-
-  max-width: 960px;   /* was 720px */
-  width: 92%;         /* prevents touching screen edges */
-
-  overflow: hidden;
-  transform: scale(0.94) translateY(12px);
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-    .modal-overlay.open .modal-box {
-      transform: scale(1) translateY(0);
-    }
-
-    .modal-img-wrap {
-      width: 100%;
-      aspect-ratio: 16/9;
-      background: var(--clr-bg-soft);
-      overflow: hidden;
-    }
-
-    .modal-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .modal-body {
-      padding: 1.5rem;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .modal-title {
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: var(--clr-text, #1e293b);
-      margin: 0;
-    }
-
-    .modal-close {
-      background: var(--clr-bg-soft);
-      border: 1px solid var(--clr-border);
-      border-radius: 50%;
-      width: 34px;
-      height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      color: var(--clr-text-muted, #64748b);
-      flex-shrink: 0;
-      transition: background 0.18s, color 0.18s;
-      font-size: 1.1rem;
-      line-height: 1;
-    }
-
-    .modal-close:hover {
-      background: var(--clr-border);
-      color: var(--clr-text, #1e293b);
-    }
-
-    .modal-desc {
-      font-size: 0.9rem;
-      line-height: 1.65;
-      color: var(--clr-text-muted, #64748b);
-      margin: 0 0 1.25rem;
-    }
-
-    /* ── Page section spacing ────────────────────── */
-    .gallery-section {
-      padding-bottom: 4rem;
-    }
-
-    /* ── Reveal animation (fallback if not in shared.css) ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-
-    /* Search input */
-    .gallery-search-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 1.5rem;
-    }
-
-    .gallery-search {
-      width: 100%;
-      max-width: 420px;
-      padding: 0.55rem 1rem 0.55rem 2.6rem;
-      border: 1px solid var(--clr-border);
-      border-radius: 9999px;
-      background: var(--clr-bg);
-      font-family: inherit;
-      font-size: 0.875rem;
-      color: var(--clr-text, #1e293b);
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .gallery-search:focus {
-      border-color: var(--clr-accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--clr-accent) 15%, transparent);
-    }
-
-    .gallery-search-wrap-inner {
-      position: relative;
-      width: 100%;
-      max-width: 420px;
-    }
-
-    .gallery-search-icon {
-      position: absolute;
-      left: 0.85rem;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 15px;
-      height: 15px;
-      color: var(--clr-text-muted, #94a3b8);
-      pointer-events: none;
-    }
-  </style>
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script src="../js/theme.js"></script>
 </head>
-
 <body>
-
-<!-- ═══ UNIVERSAL NAV ═══ -->
-<!-- ═══════════════════════════════════════════
-       UNIVERSAL NAVIGATION (controlled by nav.js)
-  ═══════════════════════════════════════════════ -->
-  <div id="nav-placeholder"></div>
-
-  <!-- ═══════════════════════════════════════════
-       PAGE HERO
-  ═══════════════════════════════════════════════ -->
-  <section class="section">
+<main>
+  <section class="page-hero">
     <div class="container">
-      <div style="text-align:center; max-width: 600px; margin: 0 auto;" class="reveal">
-        <span class="label">Gallery</span>
-        <h1 class="section-title">See what you can explore</h1>
-        <p class="section-desc">Every simulation runs offline, from Class XI to research level.</p>
-      </div>
+      <span class="eyebrow">Simulation gallery</span>
+      <h1>Look inside <span class="gradient-text">the laboratory</span></h1>
+      <p>Every picture is the PhysicX app as it is today, running a real simulation. Click any one to see it large.</p>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════
-       GALLERY SECTION
-  ═══════════════════════════════════════════════ -->
-  <section class="section gallery-section" style="padding-top: 0;">
-    <div class="container">
-
-      <!-- Search -->
-      <div class="gallery-search-wrap reveal reveal-delay-1">
-        <div class="gallery-search-wrap-inner">
-          <svg class="gallery-search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-          <input
-            type="text"
-            id="gallery-search"
-            class="gallery-search"
-            placeholder="Search simulations…"
-            aria-label="Search simulations"
-          />
-        </div>
-      </div>
-
-      <!-- Category Filter -->
-      <div class="gallery-filter-bar reveal reveal-delay-2" id="filter-bar" role="group" aria-label="Filter by category">
-        <button class="btn btn-secondary btn-sm active" data-cat="all">All</button>
-        <button class="btn btn-secondary btn-sm" data-cat="general">General</button>
-        <button class="btn btn-secondary btn-sm" data-cat="mechanics">Mechanics</button>
-        <button class="btn btn-secondary btn-sm" data-cat="thermodynamics">Thermodynamics</button>
-        <button class="btn btn-secondary btn-sm" data-cat="electromagnetism">Electromagnetism</button>
-        <button class="btn btn-secondary btn-sm" data-cat="optics">Optics</button>
-        <button class="btn btn-secondary btn-sm" data-cat="relativity">Relativity</button>
-        <button class="btn btn-secondary btn-sm" data-cat="mathematical-physics">Mathematical Physics</button>
-        <button class="btn btn-secondary btn-sm" data-cat="astrophysics">Astrophysics</button>
-        <button class="btn btn-secondary btn-sm" data-cat="atomic-physics">Atomic Physics</button>
-        <button class="btn btn-secondary btn-sm" data-cat="characterization-techniques">Characterization Techniques</button>
-        <button class="btn btn-secondary btn-sm" data-cat="condensed-matter">Condensed Matter</button>
-        <button class="btn btn-secondary btn-sm" data-cat="electronics">Electronics</button>
-        <button class="btn btn-secondary btn-sm" data-cat="fluid-mechanics">Fluid Mechanics</button>
-        <button class="btn btn-secondary btn-sm" data-cat="nuclear-physics">Nuclear Physics</button>
-        <button class="btn btn-secondary btn-sm" data-cat="quantum-mechanics">Quantum Mechanics</button>
-        <button class="btn btn-secondary btn-sm" data-cat="statistical-physics">Statistical Physics</button>
-        <button class="btn btn-secondary btn-sm" data-cat="waves-&-oscillations">Waves & Oscillations</button>
-        <button class="btn btn-secondary btn-sm" data-cat="tools">Tools</button>
-      </div>
-
-      <!-- Count -->
-      <p class="gallery-count" id="gallery-count"></p>
-
-      <!-- Grid -->
-      <div class="preview-grid" id="preview-grid">
-        <!-- Injected by gallery.js -->
-      </div>
-
+  <section class="container section flush-top">
+    <div class="filter-bar" data-filter="#tiles" role="group" aria-label="Show">
+      <button type="button" data-value="all" aria-pressed="true">All</button>
+      <button type="button" data-value="mechanics" aria-pressed="false">Mechanics</button>
+      <button type="button" data-value="light" aria-pressed="false">Light &amp; waves</button>
+      <button type="button" data-value="electricity" aria-pressed="false">Electricity &amp; magnetism</button>
+      <button type="button" data-value="modern" aria-pressed="false">Atoms &amp; modern physics</button>
+      <button type="button" data-value="app" aria-pressed="false">The app</button>
+    </div>
+    <p class="center muted" style="margin:-12px 0 24px;font-size:.9rem">Showing <b data-filter-count>18</b> · 386 simulations in the app</p>
+    <div class="gallery" id="tiles">
+      <button class="tile reveal" type="button" data-tags="mechanics" data-lightbox="g" data-full="../assets/shots/sim-projectile-light.webp" data-caption="Projectile motion: 3D workbench, graph editor and data table"><span class="badge badge-blue tag">3D workbench</span><img src="../assets/shots/sim-projectile-light-sm.webp" alt="Projectile motion" width="720" height="450" loading="lazy"><div class="info"><strong>Projectile motion</strong><span>Class 11 · Motion in a plane</span></div></button>
+      <button class="tile reveal reveal-delay-1" type="button" data-tags="mechanics" data-lightbox="g" data-full="../assets/shots/sim-pendulum-dark.webp" data-caption="Simple pendulum on Earth, the Moon or Jupiter"><span class="badge badge-blue tag">Graphs</span><img src="../assets/shots/sim-pendulum-dark-sm.webp" alt="Simple pendulum" width="720" height="450" loading="lazy"><div class="info"><strong>Simple pendulum</strong><span>Class 7 · Measurement of time and motion</span></div></button>
+      <button class="tile reveal reveal-delay-2" type="button" data-tags="modern" data-lightbox="g" data-full="../assets/shots/sim-photoelectric-light.webp" data-caption="Photoelectric effect: metal, wavelength and brightness"><img src="../assets/shots/sim-photoelectric-light-sm.webp" alt="Photoelectric effect" width="720" height="450" loading="lazy"><div class="info"><strong>Photoelectric effect</strong><span>Class 12 · Dual nature of radiation</span></div></button>
+      <button class="tile reveal" type="button" data-tags="light" data-lightbox="g" data-full="../assets/shots/sim-interference-light.webp" data-caption="Young's double slit: wavelength, slit spacing and screen distance"><img src="../assets/shots/sim-interference-light-sm.webp" alt="Young's double slit" width="720" height="450" loading="lazy"><div class="info"><strong>Young's double slit</strong><span>Class 12 · Wave optics</span></div></button>
+      <button class="tile reveal reveal-delay-1" type="button" data-tags="modern" data-lightbox="g" data-full="../assets/shots/sim-atom-dark.webp" data-caption="Bohr atom and the lines of the hydrogen spectrum"><img src="../assets/shots/sim-atom-dark-sm.webp" alt="Bohr atom and spectral lines" width="720" height="450" loading="lazy"><div class="info"><strong>Bohr atom &amp; spectral lines</strong><span>Class 11 · Structure of atom</span></div></button>
+      <button class="tile reveal reveal-delay-2" type="button" data-tags="electricity" data-lightbox="g" data-full="../assets/shots/sim-motor-light.webp" data-caption="Electric motor in 3D: current, magnet strength and turns"><span class="badge badge-blue tag">3D</span><img src="../assets/shots/sim-motor-light-sm.webp" alt="Electric motor" width="720" height="450" loading="lazy"><div class="info"><strong>Electric motor</strong><span>Class 10 · Magnetic effects of current</span></div></button>
+      <button class="tile reveal" type="button" data-tags="light" data-lightbox="g" data-full="../assets/shots/sim-refraction-dark.webp" data-caption="Refraction and total internal reflection"><img src="../assets/shots/sim-refraction-dark-sm.webp" alt="Refraction" width="720" height="450" loading="lazy"><div class="info"><strong>Refraction &amp; total internal reflection</strong><span>Class 10 · Light</span></div></button>
+      <button class="tile reveal reveal-delay-1" type="button" data-tags="electricity" data-lightbox="g" data-full="../assets/shots/sim-circuit-light.webp" data-caption="Ohm's law: length, cross-section and material of the wire"><span class="badge badge-blue tag">Graphs</span><img src="../assets/shots/sim-circuit-light-sm.webp" alt="Ohm's law" width="720" height="450" loading="lazy"><div class="info"><strong>Ohm's law &amp; resistance</strong><span>Class 10 · Electricity</span></div></button>
+      <button class="tile reveal reveal-delay-2" type="button" data-tags="electricity app" data-lightbox="g" data-full="../assets/shots/iot-lab-dark.webp" data-caption="IoT Lab: wire boards and modules on a 3D bench"><span class="badge badge-green tag">IoT Lab</span><img src="../assets/shots/iot-lab-dark-sm.webp" alt="IoT Lab" width="720" height="450" loading="lazy"><div class="info"><strong>IoT Lab</strong><span>8 boards · 15 modules</span></div></button>
+      <button class="tile reveal" type="button" data-tags="mechanics" data-lightbox="g" data-full="../assets/shots/sim-projectile-dark.webp" data-caption="Projectile motion in the soft-black theme"><img src="../assets/shots/sim-projectile-dark-sm.webp" alt="Projectile motion, dark theme" width="720" height="450" loading="lazy"><div class="info"><strong>Projectile motion, at night</strong><span>The soft-black theme</span></div></button>
+      <button class="tile reveal reveal-delay-1" type="button" data-tags="modern" data-lightbox="g" data-full="../assets/shots/sim-photoelectric-dark.webp" data-caption="Photoelectric effect in the soft-black theme"><img src="../assets/shots/sim-photoelectric-dark-sm.webp" alt="Photoelectric effect, dark theme" width="720" height="450" loading="lazy"><div class="info"><strong>Electrons, knocked out by light</strong><span>The soft-black theme</span></div></button>
+      <button class="tile reveal reveal-delay-2" type="button" data-tags="electricity" data-lightbox="g" data-full="../assets/shots/sim-motor-dark.webp" data-caption="Electric motor in the soft-black theme"><img src="../assets/shots/sim-motor-dark-sm.webp" alt="Electric motor, dark theme" width="720" height="450" loading="lazy"><div class="info"><strong>The motor, turning</strong><span>The soft-black theme</span></div></button>
+      <button class="tile reveal" type="button" data-tags="app" data-lightbox="g" data-full="../assets/shots/library-light.webp" data-caption="The simulation library, arranged by class, book and chapter"><img src="../assets/shots/library-light-sm.webp" alt="Simulation library" width="720" height="450" loading="lazy"><div class="info"><strong>Simulation library</strong><span>Classes 5–12, chapter by chapter</span></div></button>
+      <button class="tile reveal reveal-delay-1" type="button" data-tags="app" data-lightbox="g" data-full="../assets/shots/home-dark.webp" data-caption="Home: today's questions and the way into every part of PhysicX"><img src="../assets/shots/home-dark-sm.webp" alt="PhysicX home" width="720" height="450" loading="lazy"><div class="info"><strong>Home</strong><span>Today's questions, news and shortcuts</span></div></button>
+      <button class="tile reveal reveal-delay-2" type="button" data-tags="app electricity" data-lightbox="g" data-full="../assets/shots/lab-light.webp" data-caption="The Lab: hands-on benches"><img src="../assets/shots/lab-light-sm.webp" alt="The Lab" width="720" height="450" loading="lazy"><div class="info"><strong>The Lab</strong><span>IoT Lab open · Physics &amp; Chemistry labs coming</span></div></button>
+      <button class="tile reveal" type="button" data-tags="app" data-lightbox="g" data-full="../assets/shots/exams-light.webp" data-caption="Exam Centre: proctored exams and practice"><img src="../assets/shots/exams-light-sm.webp" alt="Exam Centre" width="720" height="450" loading="lazy"><div class="info"><strong>Exam Centre</strong><span>Proctored exams and practice</span></div></button>
+      <button class="tile reveal reveal-delay-1" type="button" data-tags="app" data-lightbox="g" data-full="../assets/shots/fluentme-light.webp" data-caption="FluentMe: speak a new language with Tara"><img src="../assets/shots/fluentme-light-sm.webp" alt="FluentMe" width="720" height="450" loading="lazy"><div class="info"><strong>FluentMe</strong><span>Speak with confidence</span></div></button>
+      <button class="tile reveal reveal-delay-2" type="button" data-tags="app" data-lightbox="g" data-full="../assets/shots/paths-dark.webp" data-caption="Learning paths"><img src="../assets/shots/paths-dark-sm.webp" alt="Learning paths" width="720" height="450" loading="lazy"><div class="info"><strong>Learning paths</strong><span>A topic in a sensible order</span></div></button>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════
-       SCREENSHOT MODAL
-  ═══════════════════════════════════════════════ -->
-  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
-    <div class="modal-box" id="modal-box">
-      <div class="modal-img-wrap">
-        <img id="modal-img" src="" alt="" />
-      </div>
-      <div class="modal-body">
-        <div class="modal-header">
-          <h2 class="modal-title" id="modal-title-text"></h2>
-          <button class="modal-close" id="modal-close" aria-label="Close modal">&#x2715;</button>
-         </div>
-         <p class="modal-desc" id="modal-desc"></p>
+  <section class="section flush-top">
+    <div class="container">
+      <div class="cta-band reveal zoom">
+        <h2>368 more are waiting</h2>
+        <p>You have seen 18 screens. The app has 386 simulations and tools, chapter by chapter.</p>
+        <div class="actions"><a class="btn btn-white btn-lg" href="../register.html">Open them all, free <span class="arrow">→</span></a><a class="btn btn-glass btn-lg" href="../playground.html">Play five right now</a></div>
       </div>
     </div>
-  </div>
+  </section>
+</main>
 
-  <!-- ═══════════════════════════════════════════
-       UNIVERSAL FOOTER
-  ═══════════════════════════════════════════════ -->
-  <!-- Scripts -->
-  <script src="../js/config.js"></script>
-  <script src="../js/nav.js"></script>
-  <script src="gallery.js"></script>
-
+<script src="../js/config.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/nav.js"></script>
+<script src="../js/fx.js"></script>
 </body>
 </html>

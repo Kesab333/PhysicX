@@ -1,174 +1,341 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PhysicX — Interactive physics simulations</title>
-  <meta name="description" content="PhysicX brings mechanics, electromagnetism, optics and modern physics to life with interactive simulations for Windows. Try it free for 7 days.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://physicx-api.onrender.com; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>PhysicX — Physics you can see, touch and play with</title>
+  <meta name="description" content="386 interactive science simulations for Classes 5–12, a smart board, live classes, exams and an AI tutor that answers out loud in 23 languages. Free for 7 days.">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#120c33">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PhysicX — Physics you can see, touch and play with">
+  <meta property="og:description" content="386 interactive simulations, a smart board, live classes, exams and an AI tutor in 23 languages.">
   <link rel="icon" type="image/png" href="assets/icon/logo.png">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="shared.css">
-  <style>
-    .hero { padding: 72px 0 0; background: radial-gradient(70% 60% at 50% 0%, var(--bg-tint) 0%, transparent 70%); overflow: hidden; }
-    .hero-copy { text-align: center; max-width: 760px; margin: 0 auto; }
-    .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; letter-spacing: -.035em; margin: 18px 0 16px; }
-    .hero h1 span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero p { font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
-    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .hero-meta { margin-top: 14px; font-size: .85rem; color: var(--muted); }
-    .hero-shot { margin: 56px auto 0; max-width: 1040px; border-radius: 16px 16px 0 0; border: 1px solid var(--line); border-bottom: 0; box-shadow: var(--shadow-lg); overflow: hidden; background: #0f172a; }
-    .hero-shot__bar { height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 14px; background: #f1f5f9; border-bottom: 1px solid var(--line); }
-    .hero-shot__bar i { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; }
-    .hero-shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
-
-    .feature h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .feature p { color: var(--muted); font-size: .95rem; }
-
-    .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .shot { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); }
-    .shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-    .shot figcaption { padding: 14px 16px; font-weight: 600; font-size: .95rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-
-    .steps { counter-reset: step; }
-    .step { position: relative; padding-top: 52px; }
-    .step::before { counter-increment: step; content: counter(step); position: absolute; top: 0; left: 0; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--text); color: #fff; font-weight: 700; }
-    .step h3 { font-size: 1.05rem; margin-bottom: 4px; }
-    .step p { color: var(--muted); font-size: .95rem; }
-
-    .plan { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-    .plan .price { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; }
-    .plan .price small { font-size: .9rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
-    .plan.featured { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow); }
-
-    .cta { background: linear-gradient(135deg, #1d4ed8, #4f46e5 60%, #7c3aed); color: #fff; border-radius: var(--radius-xl); padding: 56px 32px; text-align: center; }
-    .cta h2 { color: #fff; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 10px; }
-    .cta p { color: rgba(255, 255, 255, .8); margin-bottom: 26px; }
-    .cta .hero-actions .btn-secondary { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .4); box-shadow: none; }
-    .cta .hero-actions .btn-secondary:hover { background: rgba(255, 255, 255, .12); }
-    .cta #download-message { color: rgba(255, 255, 255, .85); }
-    .reqs { margin-top: 22px; font-size: .85rem; color: rgba(255, 255, 255, .75); }
-
-    @media (max-width: 860px) { .shots { grid-template-columns: 1fr 1fr; } .shots .shot:last-child { display: none; } }
-    @media (max-width: 560px) { .shots { grid-template-columns: 1fr; } .shots .shot:last-child { display: block; } .hero-actions .btn { width: 100%; } }
-  </style>
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PhysicX","applicationCategory":"EducationalApplication","operatingSystem":"Windows, macOS, Linux, Web","description":"Interactive science simulations, smart board, live classes, exams and an AI tutor in 23 languages.","offers":[{"@type":"Offer","name":"Monthly","price":"99","priceCurrency":"INR"},{"@type":"Offer","name":"Yearly","price":"999","priceCurrency":"INR"}]}</script>
 </head>
-<body>
+<body class="has-hero">
 <main>
+  <!-- ── Hero ─────────────────────────────────────── -->
   <section class="hero">
+    <canvas data-hero-canvas aria-hidden="true"></canvas>
     <div class="container">
-      <div class="hero-copy">
-        <span class="badge badge-blue"><span class="dot"></span>Windows · 7-day free trial</span>
-        <h1>Physics you can <span>see and play with</span></h1>
-        <p>Interactive simulations for students, teachers and researchers. Change a value and watch the result instantly.</p>
-        <div class="hero-actions">
-          <a href="login.html" class="btn btn-primary btn-lg" data-download-latest>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
-            Download for Windows
-          </a>
-          <a href="pricing.html" class="btn btn-secondary btn-lg">See pricing</a>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="badge badge-glass"><span class="dot live"></span>New: the IoT Lab is open</span>
+          <h1>Physics you can <span class="word" data-rotate="see|touch|hear|build|share">see</span>.</h1>
+          <p class="lead">386 simulations for Classes 5–12 that you change and watch, a smart board, live classes, exams and an AI tutor that answers out loud, in 23 languages.</p>
+          <div class="actions">
+            <a class="btn btn-gradient btn-lg" href="register.html">Start free for 7 days <span class="arrow">→</span></a>
+            <a class="btn btn-glass btn-lg" href="playground.html">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              Play in your browser
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>No card needed</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Windows, macOS, Linux &amp; web</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Works offline</span>
+          </div>
         </div>
-        <div class="hero-meta">No card needed for the trial</div>
+        <div aria-hidden="true"></div>
       </div>
-      <figure class="hero-shot reveal">
-        <div class="hero-shot__bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="assets/screenshots/main dashboard.png" alt="The PhysicX simulation dashboard" width="1600" height="900" fetchpriority="high">
-      </figure>
+      <div class="hero-shot reveal zoom">
+        <div class="hero-float f1 float"><span class="icon-tile violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20c3-10 7-14 18-16"/><circle cx="3" cy="20" r="1.5"/></svg></span><span>Projectile motion<small>3D workbench · live graph</small></span></div>
+        <div class="hero-float f2 float"><span class="icon-tile green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span><span>Circuit checked<small>No problems found</small></span></div>
+        <div class="hero-float f3 float"><span class="icon-tile pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span>Asked in Hindi<small>Answered out loud</small></span></div>
+        <div class="frame">
+          <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>PhysicX · Projectile motion</span></div>
+          <img class="shot-light" src="assets/shots/sim-projectile-light.webp" alt="PhysicX projectile motion simulation with a 3D workbench, live graph and data table" width="1440" height="900" fetchpriority="high">
+          <img class="shot-dark" src="assets/shots/sim-projectile-dark.webp" alt="" width="1440" height="900" loading="lazy">
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="features">
+  <!-- ── Numbers ──────────────────────────────────── -->
+  <section class="section-sm">
     <div class="container">
-      <div class="section-head center reveal">
-        <span class="eyebrow">Features</span>
-        <h2 class="section-title">One app for every topic</h2>
-        <p class="section-desc">From Class XI basics to research-level models.</p>
-      </div>
-      <div class="grid grid-3">
-        <article class="card card-hover feature reveal">
-          <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20c3-10 7-14 18-16"/><circle cx="3" cy="20" r="1.5"/></svg></div>
-          <h3>Mechanics</h3><p>Projectiles, forces, gravitation and orbits.</p>
-        </article>
-        <article class="card card-hover feature reveal reveal-delay-1">
-          <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
-          <h3>Electromagnetism</h3><p>Fields, charges and circuits you can move.</p>
-        </article>
-        <article class="card card-hover feature reveal reveal-delay-2">
-          <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4 5-2"/></svg></div>
-          <h3>Waves &amp; optics</h3><p>Interference, diffraction and lenses.</p>
-        </article>
-        <article class="card card-hover feature reveal">
-          <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></div>
-          <h3>Modern physics</h3><p>Atoms, photoelectric effect and decay.</p>
-        </article>
-        <article class="card card-hover feature reveal reveal-delay-1">
-          <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div>
-          <h3>3D graphs</h3><p>Plot equations and data in 2D and 3D.</p>
-        </article>
-        <article class="card card-hover feature reveal reveal-delay-2">
-          <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-          <h3>Connect</h3><p>Run live lessons and chat with your class.</p>
-        </article>
+      <div class="stats">
+        <div class="stat reveal"><b data-count="386">386</b><span>interactive simulations &amp; tools</span></div>
+        <div class="stat reveal reveal-delay-1"><b data-count="276">276</b><span>syllabus chapters, Classes 5–12</span></div>
+        <div class="stat reveal reveal-delay-2"><b data-count="23">23</b><span>languages, all 22 of India + English</span></div>
+        <div class="stat reveal reveal-delay-3"><b data-count="580">580</b><span>check questions with reasons</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section section-soft">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="eyebrow">Inside the app</span>
-        <h2 class="section-title">Built to explore</h2>
+  <!-- ── Topics marquee ───────────────────────────── -->
+  <section aria-label="Some of the simulations">
+    <div class="marquee">
+      <div class="marquee__track">
+        <span class="chip"><i></i>Projectile motion</span><span class="chip"><i class="violet"></i>Photoelectric effect</span><span class="chip"><i class="pink"></i>Young's double slit</span><span class="chip"><i class="cyan"></i>Bohr atom &amp; spectral lines</span><span class="chip"><i class="green"></i>Electric motor</span><span class="chip"><i class="amber"></i>Total internal reflection</span><span class="chip"><i></i>Ohm's law</span><span class="chip"><i class="violet"></i>Simple pendulum</span><span class="chip"><i class="pink"></i>Rutherford's gold foil</span><span class="chip"><i class="cyan"></i>Electromagnetic waves</span><span class="chip"><i class="green"></i>Vernier calliper</span><span class="chip"><i class="amber"></i>Sunspots &amp; the Sun's rotation</span>
+        <span class="chip" aria-hidden="true"><i></i>Projectile motion</span><span class="chip" aria-hidden="true"><i class="violet"></i>Photoelectric effect</span><span class="chip" aria-hidden="true"><i class="pink"></i>Young's double slit</span><span class="chip" aria-hidden="true"><i class="cyan"></i>Bohr atom &amp; spectral lines</span><span class="chip" aria-hidden="true"><i class="green"></i>Electric motor</span><span class="chip" aria-hidden="true"><i class="amber"></i>Total internal reflection</span><span class="chip" aria-hidden="true"><i></i>Ohm's law</span><span class="chip" aria-hidden="true"><i class="violet"></i>Simple pendulum</span><span class="chip" aria-hidden="true"><i class="pink"></i>Rutherford's gold foil</span><span class="chip" aria-hidden="true"><i class="cyan"></i>Electromagnetic waves</span><span class="chip" aria-hidden="true"><i class="green"></i>Vernier calliper</span><span class="chip" aria-hidden="true"><i class="amber"></i>Sunspots &amp; the Sun's rotation</span>
       </div>
-      <div class="shots">
-        <figure class="shot reveal"><img src="assets/screenshots/Build an Atom.png" alt="Build an Atom simulation" loading="lazy"><figcaption>Build an Atom <span class="badge">Nuclear</span></figcaption></figure>
-        <figure class="shot reveal reveal-delay-1"><img src="assets/screenshots/Photoelectric effect.png" alt="Photoelectric effect simulation" loading="lazy"><figcaption>Photoelectric effect <span class="badge">Modern</span></figcaption></figure>
-        <figure class="shot reveal reveal-delay-2"><img src="assets/screenshots/3D equation plotter.png" alt="3D equation plotter" loading="lazy"><figcaption>3D plotter <span class="badge">Graphs</span></figcaption></figure>
+    </div>
+    <div class="marquee">
+      <div class="marquee__track reverse">
+        <span class="chip"><i class="green"></i>Atomic orbitals</span><span class="chip"><i></i>Electronic configuration</span><span class="chip"><i class="amber"></i>Conservation of mass</span><span class="chip"><i class="violet"></i>Electric generator</span><span class="chip"><i class="pink"></i>Concave &amp; convex mirrors</span><span class="chip"><i class="cyan"></i>Lenses</span><span class="chip"><i class="green"></i>Inside a leaf: stomata</span><span class="chip"><i></i>Charges in fields</span><span class="chip"><i class="amber"></i>Errors in measurement</span><span class="chip"><i class="violet"></i>Build an atom</span><span class="chip"><i class="pink"></i>Magnetic effect of current</span><span class="chip"><i class="cyan"></i>Reflection &amp; plane mirrors</span>
+        <span class="chip" aria-hidden="true"><i class="green"></i>Atomic orbitals</span><span class="chip" aria-hidden="true"><i></i>Electronic configuration</span><span class="chip" aria-hidden="true"><i class="amber"></i>Conservation of mass</span><span class="chip" aria-hidden="true"><i class="violet"></i>Electric generator</span><span class="chip" aria-hidden="true"><i class="pink"></i>Concave &amp; convex mirrors</span><span class="chip" aria-hidden="true"><i class="cyan"></i>Lenses</span><span class="chip" aria-hidden="true"><i class="green"></i>Inside a leaf: stomata</span><span class="chip" aria-hidden="true"><i></i>Charges in fields</span><span class="chip" aria-hidden="true"><i class="amber"></i>Errors in measurement</span><span class="chip" aria-hidden="true"><i class="violet"></i>Build an atom</span><span class="chip" aria-hidden="true"><i class="pink"></i>Magnetic effect of current</span><span class="chip" aria-hidden="true"><i class="cyan"></i>Reflection &amp; plane mirrors</span>
       </div>
-      <p style="text-align:center;margin-top:32px;"><a href="gallery/gallery.html" class="btn btn-secondary">Open the gallery</a></p>
     </div>
   </section>
 
+  <!-- ── Try it here ──────────────────────────────── -->
   <section class="section">
     <div class="container">
       <div class="section-head center reveal">
-        <span class="eyebrow">Get started</span>
-        <h2 class="section-title">Ready in three steps</h2>
+        <span class="eyebrow">Try it right here</span>
+        <h2 class="section-title">Can you hit the target <em>first time?</em></h2>
+        <p class="section-desc">Set the angle and the speed, then launch. This is a tiny taste: inside PhysicX every one of 386 simulations works like this, with graphs, tables and questions.</p>
       </div>
-      <div class="grid grid-3 steps">
-        <div class="step reveal"><h3>Create an account</h3><p>Verify your email. Your 7-day trial starts.</p></div>
-        <div class="step reveal reveal-delay-1"><h3>Download PhysicX</h3><p>Install it on Windows 10 or 11.</p></div>
-        <div class="step reveal reveal-delay-2"><h3>Sign in and explore</h3><p>Use the same account in the app.</p></div>
+      <div class="try reveal zoom" data-mini-sim="projectile">
+        <canvas aria-label="Projectile launcher. Use the controls to aim at the target."></canvas>
+        <div class="try-controls">
+          <h3>Projectile challenge</h3>
+          <div class="control"><label for="mini-angle">Launch angle <output data-out="angle">45°</output></label><input id="mini-angle" type="range" min="5" max="85" value="45" data-in="angle"></div>
+          <div class="control"><label for="mini-speed">Launch speed <output data-out="speed">18 m/s</output></label><input id="mini-speed" type="range" min="5" max="30" value="18" data-in="speed"></div>
+          <div class="readouts">
+            <div class="readout"><small>Range</small><b data-read="range">–</b></div>
+            <div class="readout"><small>Highest point</small><b data-read="height">–</b></div>
+            <div class="readout"><small>Time in air</small><b data-read="time">–</b></div>
+            <div class="readout"><small>Hits</small><b data-read="hits">0</b></div>
+          </div>
+          <button class="btn btn-gradient btn-lg" type="button" data-launch>Launch <span class="arrow">→</span></button>
+          <a class="btn btn-secondary" href="playground.html">Open the full playground</a>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- ── Bento ────────────────────────────────────── -->
+  <section class="section section-soft" id="features">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">One app for the whole class</span>
+        <h2 class="section-title">Lab, board, classroom and tutor. <em>Together.</em></h2>
+        <p class="section-desc">Everything a student needs to understand, and everything a teacher needs to teach, in one calm, beautiful place.</p>
+      </div>
+      <div class="bento">
+        <a class="bento-card span-4 row-2 spotlight reveal" href="features.html#lab">
+          <span class="badge badge-blue">Simulation laboratory</span>
+          <h3>Every chapter, as an experiment you run</h3>
+          <p>Pull a slider and the graph, the numbers and the animation follow instantly. Arranged by class, book and chapter, from Class 5 fractions to Class 12 semiconductors.</p>
+          <span class="more">Explore the lab</span>
+          <div class="art"><img class="shot-light" src="assets/shots/library-light-sm.webp" alt="The simulation library arranged by class and chapter" width="720" height="450" loading="lazy"><img class="shot-dark" src="assets/shots/library-dark-sm.webp" alt="" width="720" height="450" loading="lazy"></div>
+        </a>
+        <a class="bento-card span-2 spotlight reveal reveal-delay-1" href="features.html#iot">
+          <span class="badge badge-green">IoT Lab</span>
+          <h3>Wire real boards in 3D</h3>
+          <p>8 controller boards, 15 modules. PhysicX finds short circuits before anything powers up.</p>
+          <span class="more">See the bench</span>
+        </a>
+        <a class="bento-card span-2 dark spotlight reveal reveal-delay-2" href="features.html#assistant">
+          <span class="badge badge-glass">AI tutor</span>
+          <h3>Ask out loud. Hear the answer.</h3>
+          <p>Ask by voice, get a hint instead of the answer, or describe an experiment and watch it get built, checked by PhysicX's own physics engine.</p>
+          <span class="more">Meet the robot</span>
+        </a>
+        <a class="bento-card span-2 spotlight reveal" href="features.html#smartboard">
+          <span class="icon-tile violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+          <h3>SmartBoard</h3>
+          <p>Write by hand and PhysicX reads your equations. Drop in live simulations, graphs and 3D solids.</p>
+          <span class="more">Open the board</span>
+        </a>
+        <a class="bento-card span-2 spotlight reveal reveal-delay-1" href="features.html#exams">
+          <span class="icon-tile amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <h3>Exam Centre</h3>
+          <p>Proctored exams set by teachers, and practice in the style of national and state exams.</p>
+          <span class="more">Start practising</span>
+        </a>
+        <a class="bento-card span-2 spotlight reveal reveal-delay-2" href="features.html#questions">
+          <span class="icon-tile pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span>
+          <h3>Four questions a day</h3>
+          <p>Physics, chemistry, biology and maths. A wrong answer opens the simulation, and the reason becomes clear.</p>
+          <span class="more">Build the habit</span>
+        </a>
+        <a class="bento-card span-3 spotlight reveal" href="classroom.html">
+          <span class="icon-tile cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+          <h3>PhysicX Connect: the connected classroom</h3>
+          <p>Chat, calls and a live classroom. A teacher guides every student's PhysicX from their own: not a blurry video, the real app moving, sharp even on a weak connection.</p>
+          <span class="more">For teachers</span>
+        </a>
+        <a class="bento-card span-3 spotlight reveal reveal-delay-1" href="features.html#community">
+          <span class="icon-tile green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <h3>A science community that is safe by design</h3>
+          <p>Feed, reels, study groups and questions with accepted answers. Abuse is stopped before it is sent, and biology is never mistaken for it.</p>
+          <span class="more">See the community</span>
+        </a>
+        <a class="bento-card span-6 dark reveal" href="features.html#languages" id="languages">
+          <span class="badge badge-glass">23 languages</span>
+          <h3>Learn in the language you think in</h3>
+          <p>The menus, the assistant's voice and class messages: English and all 22 languages of the Eighth Schedule. Language packs work without a connection.</p>
+          <div class="lang-cloud" aria-label="Some of the languages"><span>हिन्दी</span><span>বাংলা</span><span>தமிழ்</span><span>తెలుగు</span><span>मराठी</span><span>ગુજરાતી</span><span>ಕನ್ನಡ</span><span>മലയാളം</span><span>ଓଡ଼ିଆ</span><span>ਪੰਜਾਬੀ</span><span>اردو</span><span>অসমীয়া</span><span>मैथिली</span><span>संस्कृतम्</span><span>नेपाली</span><span>English</span><span>+ 7 more</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── In action (auto tabs) ────────────────────── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">See it in action</span>
+        <h2 class="section-title">Real screens. <em>Nothing staged.</em></h2>
+        <p class="section-desc">Every picture on this site is the PhysicX app as it is today.</p>
+      </div>
+      <div class="tabs-wrap" data-tabs="auto">
+        <div class="tab-list" role="tablist" aria-label="PhysicX in action">
+          <button role="tab" data-tab="0"><strong>Change it, watch it</strong><span>Photoelectric effect: pick a metal, change the light, see the electrons.</span></button>
+          <button role="tab" data-tab="1"><strong>Measure and graph</strong><span>A pendulum on Earth, the Moon or Jupiter, with a live graph.</span></button>
+          <button role="tab" data-tab="2"><strong>Build circuits</strong><span>Wire a board pin to pin, choose a program, press Run.</span></button>
+          <button role="tab" data-tab="3"><strong>See fields in 3D</strong><span>An electric motor you can turn around and speed up.</span></button>
+          <button role="tab" data-tab="4"><strong>Light and waves</strong><span>Young's double slit: change the wavelength, watch the bands.</span></button>
+        </div>
+        <div class="tab-panels">
+          <div class="frame frame-glow" data-panel="0"><div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>Photoelectric effect</span></div><img class="shot-light" src="assets/shots/sim-photoelectric-light.webp" alt="Photoelectric effect simulation" width="1440" height="900" loading="lazy"><img class="shot-dark" src="assets/shots/sim-photoelectric-dark.webp" alt="" width="1440" height="900" loading="lazy"></div>
+          <div class="frame frame-glow" data-panel="1" hidden><div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>Simple pendulum</span></div><img class="shot-light" src="assets/shots/sim-pendulum-light.webp" alt="Simple pendulum simulation with a graph" width="1440" height="900" loading="lazy"><img class="shot-dark" src="assets/shots/sim-pendulum-dark.webp" alt="" width="1440" height="900" loading="lazy"></div>
+          <div class="frame frame-glow" data-panel="2" hidden><div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>IoT Lab</span></div><img class="shot-light" src="assets/shots/iot-lab-light.webp" alt="IoT Lab with a controller board and an LED wired together" width="1440" height="900" loading="lazy"><img class="shot-dark" src="assets/shots/iot-lab-dark.webp" alt="" width="1440" height="900" loading="lazy"></div>
+          <div class="frame frame-glow" data-panel="3" hidden><div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>Electric motor</span></div><img class="shot-light" src="assets/shots/sim-motor-light.webp" alt="Electric motor simulation in 3D" width="1440" height="900" loading="lazy"><img class="shot-dark" src="assets/shots/sim-motor-dark.webp" alt="" width="1440" height="900" loading="lazy"></div>
+          <div class="frame frame-glow" data-panel="4" hidden><div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>Young's double slit</span></div><img class="shot-light" src="assets/shots/sim-interference-light.webp" alt="Young's double slit interference simulation" width="1440" height="900" loading="lazy"><img class="shot-dark" src="assets/shots/sim-interference-dark.webp" alt="" width="1440" height="900" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Light / dark ─────────────────────────────── -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="split">
+        <div class="reveal from-left">
+          <span class="eyebrow">Made to be comfortable</span>
+          <h2>Bright for the classroom. Soft black for late nights.</h2>
+          <p class="lead">Drag the line. Both themes are designed for long study sessions and stay clear on a projector.</p>
+          <ul class="ticks">
+            <li><span><b>Fits every screen</b>, from a small laptop to a classroom projector.</span></li>
+            <li><span><b>Magnifier</b>: a lens that enlarges any part of the screen.</span></li>
+            <li><span><b>Works offline</b>: the laboratory keeps running when the internet does not.</span></li>
+          </ul>
+        </div>
+        <div class="compare reveal from-right" data-compare>
+          <img src="assets/shots/home-dark.webp" alt="PhysicX home in the soft-black theme" width="1440" height="900" loading="lazy">
+          <img class="top" src="assets/shots/home-light.webp" alt="PhysicX home in the light theme" width="1440" height="900" loading="lazy">
+          <span class="tag l">Light</span><span class="tag r">Soft black</span>
+          <span class="handle" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the light and dark themes">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Who it is for ────────────────────────────── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Made for</span>
+        <h2 class="section-title">Everyone who learns or teaches science</h2>
+      </div>
+      <div class="grid grid-4">
+        <article class="card card-hover audience reveal" data-tilt="5">
+          <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <h3>Students</h3><p>A lab that is always open.</p>
+          <ul><li>Every chapter as an experiment</li><li>Questions of the day</li><li>A tutor who answers aloud</li></ul>
+        </article>
+        <article class="card card-hover audience reveal reveal-delay-1" data-tilt="5">
+          <span class="icon-tile violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+          <h3>Teachers</h3><p>Less preparation, more teaching.</p>
+          <ul><li>Ready simulations for every lesson</li><li>SmartBoard and live classes</li><li>Proctored exams</li></ul>
+        </article>
+        <article class="card card-hover audience reveal reveal-delay-2" data-tilt="5">
+          <span class="icon-tile cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span>
+          <h3>Schools &amp; coaching</h3><p>One platform for the whole institute.</p>
+          <ul><li>Teaching, practice, assessment</li><li>In your students' languages</li><li>On the computers you have</li></ul>
+        </article>
+        <article class="card card-hover audience reveal reveal-delay-3" data-tilt="5">
+          <span class="icon-tile pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+          <h3>Parents</h3><p>A focused tool built for learning.</p>
+          <ul><li>See what your child practises</li><li>Progress you can follow</li><li>Calm, distraction-free design</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── A day with PhysicX ───────────────────────── -->
   <section class="section section-soft">
     <div class="container">
       <div class="section-head center reveal">
-        <span class="eyebrow">Pricing</span>
-        <h2 class="section-title">Simple plans</h2>
+        <span class="eyebrow">A day with PhysicX</span>
+        <h2 class="section-title">From the first question to the last exam</h2>
       </div>
-      <div class="grid grid-3">
-        <div class="card plan reveal"><span class="badge">Trial</span><div class="price">Free <small>7 days</small></div><p class="muted">Everything included.</p></div>
-        <div class="card plan reveal reveal-delay-1"><span class="badge">Monthly</span><div class="price">₹110 <small>/ 30 days</small></div><p class="muted">For a project or a term.</p></div>
-        <div class="card plan featured reveal reveal-delay-2"><span class="badge badge-blue">Yearly · best value</span><div class="price">₹1,200 <small>/ year</small></div><p class="muted">For the whole year.</p></div>
+      <div class="timeline">
+        <div class="moment reveal"><span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/></svg></span><div class="card"><small>Morning</small><h3>Four questions before school</h3><p>A Class 9 student answers today's questions. A wrong answer opens the simulation, and the reason becomes clear.</p></div></div>
+        <div class="moment reveal"><span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><div class="card"><small>In class</small><h3>Predict, then watch</h3><p>The teacher places the chapter's simulation on the SmartBoard, writes the equation by hand, and asks: what happens when the angle doubles?</p></div></div>
+        <div class="moment reveal"><span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span><div class="card"><small>Together</small><h3>Everyone follows, then everyone tries</h3><p>In a live class each student's PhysicX follows the teacher to the same experiment. Then everyone tries their own values.</p></div></div>
+        <div class="moment reveal"><span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><div class="card"><small>Evening</small><h3>“Why does the ball go higher on the Moon?”</h3><p>The student asks the assistant in Hindi, and hears the answer.</p></div></div>
+        <div class="moment reveal"><span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div class="card"><small>End of the month</small><h3>A fair, supervised test</h3><p>The teacher sets a short proctored exam for the group and supervises it live.</p></div></div>
       </div>
-      <p style="text-align:center;margin-top:32px;"><a href="pricing.html" class="btn btn-secondary">Compare plans</a></p>
     </div>
   </section>
 
-  <section class="section" id="download">
+  <!-- ── Why it works ─────────────────────────────── -->
+  <section class="section">
     <div class="container">
-      <div class="cta reveal">
-        <h2>Start simulating today</h2>
-        <p>Sign in, then download the latest Windows release.</p>
-        <div class="hero-actions">
-          <a href="login.html" class="btn btn-white btn-lg" data-download-latest>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
-            Download for Windows
-          </a>
-          <a href="register.html" class="btn btn-secondary btn-lg">Create free account</a>
+      <div class="section-head center reveal">
+        <span class="eyebrow">Why it works</span>
+        <h2 class="section-title">Understanding beats memorising</h2>
+        <p class="section-desc">A student who changes the mass of a pendulum, the angle of a ramp or the voltage of a circuit, and immediately sees what happens, understands the law behind it, and remembers it.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card card-hover reveal"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg></span><h3>Simulations, not videos</h3><p>Almost every simulation has two or more quantities to control, so learners test their own ideas.</p></div>
+        <div class="card card-hover reveal reveal-delay-1"><span class="icon-tile violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg></span><h3>Mapped to the syllabus</h3><p>By class, book and chapter, so today's lesson is found in seconds.</p></div>
+        <div class="card card-hover reveal reveal-delay-2"><span class="icon-tile green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Help you can trust</h3><p>What the assistant builds is checked by a physics engine; every practice answer comes with its reason.</p></div>
+        <div class="card card-hover reveal"><span class="icon-tile amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span><h3>Practice becomes a habit</h3><p>Four short questions a day, a visible streak, progress that grows.</p></div>
+        <div class="card card-hover reveal reveal-delay-1"><span class="icon-tile pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><h3>Every student included</h3><p>Their language, their pace, a tutor who speaks, a magnifier for those who need it.</p></div>
+        <div class="card card-hover reveal reveal-delay-2"><span class="icon-tile cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Ready for today's classroom</h3><p>Live classes, shared control and exams across computers and phones.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Price teaser ─────────────────────────────── -->
+  <section class="section section-soft">
+    <div class="container container-narrow center reveal">
+      <span class="eyebrow">Pricing</span>
+      <h2 class="section-title">The whole lab for <em>less than ₹19 a week</em></h2>
+      <p class="section-desc">Seven days free with everything included. Then ₹99 a month, or ₹999 for a full year. No automatic renewals, ever.</p>
+      <div class="actions-row"><a class="btn btn-gradient btn-lg" href="pricing.html">See plans <span class="arrow">→</span></a><a class="btn btn-secondary btn-lg" href="classroom.html#schools">For schools</a></div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ──────────────────────────────────────── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center reveal"><span class="eyebrow">Questions</span><h2 class="section-title">Good to know</h2></div>
+      <div class="faq reveal">
+        <details><summary>Which classes and subjects does PhysicX cover?</summary><p>Classes 5 to 12, chapter by chapter as in the school books. Physics first, with chemistry, biology and mathematics alongside: 386 simulations and tools across 276 chapters.</p></details>
+        <details><summary>Does it work without the internet?</summary><p>Yes. Simulations are part of the app, so the laboratory keeps working offline. Language packs can be downloaded too. Live classes, chat and the assistant need a connection.</p></details>
+        <details><summary>Which computers does it run on?</summary><p>PhysicX is coming to Windows, macOS and Linux, and runs in a web browser. It is designed to be light enough for the computers schools already have.</p></details>
+        <details><summary>Is the AI tutor safe for children?</summary><p>The assistant explains, gives hints and builds simulations, and what it builds is checked by PhysicX's physics engine before a learner sees it. The community stops sexual content and abuse before it is sent.</p></details>
+        <details><summary>Can I use it on more than one computer?</summary><p>Your plan is active on one computer at a time. You can move it to another computer up to three times a month, and moving back to the computer you used last never counts. <a href="pricing.html#devices">How moving works</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Final call ───────────────────────────────── -->
+  <section class="section flush-top">
+    <div class="container">
+      <div class="cta-band reveal zoom">
+        <h2>Start your experiment today</h2>
+        <p>Create a free account and get every simulation, the SmartBoard, the classroom and the tutor for 7 days.</p>
+        <div class="actions">
+          <a class="btn btn-white btn-lg" href="register.html">Create free account <span class="arrow">→</span></a>
+          <a class="btn btn-glass btn-lg" href="download.html">Get the app</a>
         </div>
-        <div class="reqs">Windows 10 / 11 (64-bit) · 4 GB RAM · 200 MB disk</div>
+        <p class="fine">No card needed · Cancel nothing: plans never renew on their own</p>
       </div>
     </div>
   </section>
@@ -176,7 +343,8 @@
 
 <script src="js/config.js"></script>
 <script src="js/auth.js"></script>
-<script src="js/download.js"></script>
 <script src="js/nav.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/playground.js"></script>
 </body>
 </html>

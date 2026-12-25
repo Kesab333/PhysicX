@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://physicx-api.onrender.com; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>For teachers and schools — PhysicX</title>
+  <meta name="description" content="Teach science with ready simulations, a SmartBoard that reads handwriting, live classes where every student's PhysicX follows yours, and proctored exams. Plans for schools and coaching institutes.">
+  <link rel="icon" type="image/png" href="assets/icon/logo.png">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">For teachers &amp; schools</span>
+      <h1>Teach it once. <span class="gradient-text">Everyone sees it.</span></h1>
+      <p>Today's simulation is already in the syllabus. Put it on the board, guide every student's PhysicX from yours, then check understanding with a fair, supervised test.</p>
+      <div class="actions"><a class="btn btn-gradient btn-lg" href="register.html">Start free as a teacher <span class="arrow">→</span></a><a class="btn btn-secondary btn-lg" href="#schools">Plans for schools</a></div>
+    </div>
+  </section>
+
+  <!-- ── Connect demo ─────────────────────────────── -->
+  <section class="section flush-top">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Try it: move the teacher's slider</span>
+        <h2 class="section-title">Not a video call. <em>The real app, following you.</em></h2>
+        <p class="section-desc">When you share in Control mode, your students' own PhysicX replays every press you make. Sharp text, live physics, and it keeps up even on a weak connection.</p>
+      </div>
+      <div class="connect-demo reveal zoom" data-connect-demo>
+        <div class="screen">
+          <header><span>Teacher · sharing</span><span class="badge badge-green"><span class="dot live"></span>Control</span></header>
+          <canvas data-side="teacher" aria-label="Teacher's pendulum"></canvas>
+          <div class="control" style="margin-top:12px"><label for="cd-angle">Starting angle <output data-cd-out>30°</output></label><input id="cd-angle" type="range" min="5" max="70" value="30" data-cd-in></div>
+        </div>
+        <div class="relay" aria-hidden="true"><i></i><i></i><i></i><span>steps, not pixels</span></div>
+        <div class="screen">
+          <header><span>Student · following</span><span class="badge badge-blue" data-cd-status>In step</span></header>
+          <canvas data-side="student" aria-label="Student's pendulum, following the teacher"></canvas>
+          <p class="hint" style="margin-top:12px">The student's PhysicX receives the teacher's action, not a picture of it, and runs the same simulation itself.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Teaching tools ───────────────────────────── -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="split">
+        <div class="reveal from-left">
+          <span class="eyebrow">SmartBoard</span>
+          <h2>A board that understands science</h2>
+          <p class="lead">Write an equation by hand and PhysicX reads it. Drop the chapter's live simulation beside it, add a graph or a 3D solid, and save the lesson with its pages.</p>
+          <ul class="ticks">
+            <li><span><b>Live boards</b>: your class watches as you write.</span></li>
+            <li><span><b>Insert anything</b>: pictures, documents, shapes, tables, graphs, simulations, classroom tools.</span></li>
+            <li><span><b>Lessons you keep</b>: open them again next year, or export to share.</span></li>
+          </ul>
+        </div>
+        <div class="frame reveal from-right" data-tilt="4"><div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>SmartBoard</span></div><img src="assets/shots/smartboard-light.webp" alt="SmartBoard with its built-in guide" width="1440" height="900" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split flip">
+        <div class="reveal from-right">
+          <span class="eyebrow">Exam Centre</span>
+          <h2>Fair tests, supervised live</h2>
+          <p class="lead">Write questions with equations and images, send the exam to a group, and proctor it live. Students are invited with a private exam ID, never their email address.</p>
+          <ul class="ticks">
+            <li><span><b>Practice</b> in the style of national, international and state exams, by year, chapter, topic or difficulty.</span></li>
+            <li><span><b>Groups</b>: an exam sent to a group reaches every member, with a notice in the group chat.</span></li>
+          </ul>
+        </div>
+        <div class="frame reveal from-left" data-tilt="4"><div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>Exam Centre</span></div><img class="shot-light" src="assets/shots/exams-light.webp" alt="Exam Centre" width="1440" height="900" loading="lazy"><img class="shot-dark" src="assets/shots/exams-dark.webp" alt="" width="1440" height="900" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">The connected classroom</span>
+        <h2 class="section-title">Everything a class needs, in one place</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card card-hover reveal"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Class chat</h3><p>Classmates, groups and whole classes, translated into each reader's language when they wish.</p></div>
+        <div class="card card-hover reveal reveal-delay-1"><span class="icon-tile violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span><h3>Calls and live classroom</h3><p>Voice and video calls, and a teacher with a full class in one session.</p></div>
+        <div class="card card-hover reveal reveal-delay-2"><span class="icon-tile cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Share or control</h3><p>Show your PhysicX, or guide a student's. Private parts of a screen are never shared.</p></div>
+        <div class="card card-hover reveal"><span class="icon-tile green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><h3>Questions of the day</h3><p>The same four questions for the whole class, every day. Something to talk about at the start of a lesson.</p></div>
+        <div class="card card-hover reveal reveal-delay-1"><span class="icon-tile amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></span><h3>A tutor for every student</h3><p>Students ask aloud in their own language, and get a hint rather than the answer while practising.</p></div>
+        <div class="card card-hover reveal reveal-delay-2"><span class="icon-tile pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg></span><h3>On the phone</h3><p>Alerts for new messages and calls, so nothing is missed between lessons.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Schools ──────────────────────────────────── -->
+  <section class="section" id="schools">
+    <div class="container">
+      <div class="split">
+        <div class="reveal from-left">
+          <span class="eyebrow">Schools &amp; coaching institutes</span>
+          <h2>One platform for teaching, practice and assessment</h2>
+          <p class="lead">In the languages your students speak, on the computers you already have. We set PhysicX up with you, class by class.</p>
+          <ul class="ticks">
+            <li><span><b>Pilot first</b>: try PhysicX with one class before deciding.</span></li>
+            <li><span><b>Price per student, per year</b>, with teachers' accounts included.</span></li>
+            <li><span><b>Your groups, ready</b>: classes and exam groups created for you.</span></li>
+            <li><span><b>Help that answers</b>: a direct line to the people who make PhysicX.</span></li>
+          </ul>
+          <div class="actions-row" style="justify-content:flex-start"><a class="btn btn-gradient btn-lg" href="contacts/contact.html?topic=schools">Ask for a demonstration <span class="arrow">→</span></a></div>
+        </div>
+        <div class="card reveal from-right" data-tilt="4">
+          <span class="badge badge-purple">For institutes</span>
+          <h3 style="font-size:1.5rem;margin:14px 0 6px">What you get</h3>
+          <ul class="ticks" style="margin-bottom:0">
+            <li><span>Every simulation, the Lab, SmartBoard and Exam Centre for every student</span></li>
+            <li><span>Live classes and Connect for every teacher</span></li>
+            <li><span>Proctored exams for every group</span></li>
+            <li><span>The tutor in 23 languages</span></li>
+            <li><span>One invoice for the year</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section flush-top">
+    <div class="container">
+      <div class="cta-band reveal zoom">
+        <h2>Bring PhysicX to your class</h2>
+        <p>Start free today as a teacher, or talk to us about your whole school.</p>
+        <div class="actions"><a class="btn btn-white btn-lg" href="register.html">Start free <span class="arrow">→</span></a><a class="btn btn-glass btn-lg" href="contacts/contact.html?topic=schools">Talk to us</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/fx.js"></script>
+</body>
+</html>

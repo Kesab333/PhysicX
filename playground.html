@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://physicx-api.onrender.com; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Physics Playground — PhysicX</title>
+  <meta name="description" content="Play with real physics in your browser: launch projectiles, swing pendulums, make waves interfere, trap light and put a satellite in orbit. Five challenges to solve.">
+  <link rel="icon" type="image/png" href="assets/icon/logo.png">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge badge-purple">Free · no sign-up</span>
+      <h1>The physics <span class="gradient-text">playground</span></h1>
+      <p>Five real experiments that run right here. Change a value, watch what happens, and solve the challenge. Then imagine 386 of them.</p>
+      <div class="actions"><span class="pg-score" data-pg-score>0 / 5 challenges solved</span></div>
+    </div>
+  </section>
+
+  <section class="container section flush-top" data-playground>
+    <div class="pg-tabs" role="tablist" aria-label="Experiments" data-pg-tabs></div>
+    <div class="pg reveal zoom">
+      <div class="pg-stage" data-pg-stage></div>
+      <aside class="pg-side" data-pg-side aria-live="polite"></aside>
+    </div>
+    <p class="center muted" style="margin-top:18px;font-size:.9rem">These tasters use the real formulas. Inside PhysicX each simulation adds graphs, data tables, notes, practice questions and 3D.</p>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Liked that?</span>
+        <h2 class="section-title">Now open the <em>real</em> laboratory</h2>
+        <p class="section-desc">In the app, the same experiments come with a live graph, a data table, practice questions with reasons, and the chapter of your book.</p>
+      </div>
+      <div class="gallery">
+        <button class="tile reveal" type="button" data-lightbox="pg" data-full="assets/shots/sim-pendulum-light.webp" data-caption="Simple pendulum: Earth, Moon or Jupiter, with a live graph"><img src="assets/shots/sim-pendulum-light-sm.webp" alt="Simple pendulum in PhysicX" width="720" height="450" loading="lazy"><div class="info"><strong>Simple pendulum</strong><span>Class 7 · Measurement of time and motion</span></div></button>
+        <button class="tile reveal reveal-delay-1" type="button" data-lightbox="pg" data-full="assets/shots/sim-refraction-light.webp" data-caption="Refraction and total internal reflection"><img src="assets/shots/sim-refraction-light-sm.webp" alt="Refraction in PhysicX" width="720" height="450" loading="lazy"><div class="info"><strong>Refraction &amp; total internal reflection</strong><span>Class 10 · Light</span></div></button>
+        <button class="tile reveal reveal-delay-2" type="button" data-lightbox="pg" data-full="assets/shots/sim-interference-dark.webp" data-caption="Young's double slit"><img src="assets/shots/sim-interference-dark-sm.webp" alt="Young's double slit in PhysicX" width="720" height="450" loading="lazy"><div class="info"><strong>Young's double slit</strong><span>Class 12 · Wave optics</span></div></button>
+      </div>
+      <div class="actions-row"><a class="btn btn-gradient btn-lg" href="register.html">Start free for 7 days <span class="arrow">→</span></a><a class="btn btn-secondary btn-lg" href="gallery/gallery.html">See every simulation</a></div>
+    </div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/playground.js"></script>
+</body>
+</html>
