@@ -101,3 +101,4 @@ dialog.modal .actions { display: flex; justify-content: flex-end; gap: 10px; mar
   .stat-grid { grid-template-columns: 1fr; }
   .box-head, .box-body, .row { padding-left: 16px; padding-right: 16px; }
 }
+.stat .hint { display: block; margin-top: 4px; }

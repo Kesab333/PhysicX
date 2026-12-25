@@ -384,7 +384,9 @@
     document.querySelectorAll('a[target="_blank"]').forEach((a) => a.setAttribute('rel', 'noopener noreferrer'));
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  // Also runs when the script is added after the page has loaded (the 404 page loads it that way).
+  const whenReady = (run) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', run) : run());
+  whenReady(() => {
     rewriteRootLinks();
     buildHeader();
     buildFooter();

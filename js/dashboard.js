@@ -126,9 +126,13 @@
 
     setAll('[data-current-device]', license.current_device_name || 'None');
     const used = license.device_changes_used ?? 0;
-    const max = license.max_device_changes ?? 5;
+    const max = license.max_device_changes ?? 3;
     setAll('[data-changes-used]', `${used} of ${max}`);
     setAll('[data-changes-left]', String(license.remaining_device_changes ?? Math.max(0, max - used)));
+    // Changes are counted per calendar month (India time) and start again on the 1st.
+    const now = new Date(Date.now() + 330 * 60000);
+    const reset = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
+    setAll('[data-changes-reset]', `Starts again on ${reset.toLocaleDateString(undefined, { day: 'numeric', month: 'long', timeZone: 'UTC' })}`);
   }
 
   function checkRow(ok, title, detail, action) {

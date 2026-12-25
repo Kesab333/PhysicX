@@ -1,0 +1,6 @@
+# Found a security problem in PhysicX? Please tell us privately first.
+Contact: mailto:physicx.support@gmail.com
+Contact: https://kesab333.github.io/PhysicX/contacts/contact.html
+Expires: 2027-12-25T00:00:00.000Z
+Preferred-Languages: en, hi
+Policy: https://kesab333.github.io/PhysicX/docs/documentation.html

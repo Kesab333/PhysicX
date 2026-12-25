@@ -222,8 +222,16 @@
       clearPendingEmail();
       setMessage(message, 'success', result.message);
 
+      // Back to the page that sent the visitor here, but only to a page of this site on a fixed list
+      // (a stored address is never followed as-is, so it cannot send anyone elsewhere).
+      let next = 'dashboard.html';
+      try {
+        const asked = sessionStorage.getItem(`${app.id}_after_login`);
+        sessionStorage.removeItem(`${app.id}_after_login`);
+        if (['pricing.html', 'download.html'].includes(asked)) next = asked;
+      } catch (_) { /* storage blocked */ }
       window.setTimeout(() => {
-        window.location.href = route('dashboard.html');
+        window.location.href = route(next);
       }, 700);
     });
   }

@@ -1,8 +1,11 @@
 User-agent: *
 Allow: /
 
-# The combined server supplies the sitemap URL for the deployed origin.
+# The combined server supplies its own robots.txt and sitemap for the deployed origin.
 Disallow: /api/
 Disallow: /admin/
 Disallow: /app/
 Disallow: /dashboard.html
+Disallow: /success.html
+
+Sitemap: https://kesab333.github.io/PhysicX/sitemap.xml

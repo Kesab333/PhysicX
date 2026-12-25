@@ -298,7 +298,9 @@
     requestAnimationFrame(frame);
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  // Also runs when the script is added after the page has loaded (the 404 page loads it that way).
+  const whenReady = (run) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', run) : run());
+  whenReady(() => {
     document.querySelectorAll('[data-connect-demo]').forEach(connectDemo);
     document.querySelectorAll('[data-toc]').forEach(toc);
     document.querySelectorAll('[data-filter]').forEach(filters);

@@ -10,6 +10,11 @@
     ['github', 'GitHub', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.58.24 2.75.12 3.04.74.8 1.19 1.82 1.19 3.08 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.08.78 2.18v3.23c0 .3.2.66.79.55A11.5 11.5 0 0 0 23.5 12c0-6.27-5.23-11.5-11.5-11.5z"/></svg>'],
     ['facebook', 'Facebook', '<svg viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>']
   ];
+  // The browser only ever leaves for the providers' own sign-in pages, over HTTPS.
+  const PROVIDER_HOSTS = { google: 'accounts.google.com', microsoft: 'login.microsoftonline.com', github: 'github.com', facebook: 'www.facebook.com' };
+  const isProviderUrl = (provider, url) => {
+    try { const u = new URL(url); return u.protocol === 'https:' && u.hostname === PROVIDER_HOSTS[provider]; } catch (_) { return false; }
+  };
   const b64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
   document.addEventListener('DOMContentLoaded', async () => {
@@ -36,6 +41,7 @@
       const challenge = b64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))));
       const result = await auth.apiRequest('/auth/oauth/start', { method: 'POST', body: { provider, client: 'web', return_to: `${location.origin}${location.pathname}`, challenge } });
       if (!result.success || !result.data?.url) { lock(false); return say('error', result.message); }
+      if (!isProviderUrl(provider, result.data.url)) { lock(false); return say('error', `Signing in with ${name} is not available right now. Use your email and password.`); }
       sessionStorage.setItem(KEY, verifier);
       location.assign(result.data.url);
     }

@@ -1,4 +1,14 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
-<!-- The combined server generates this sitemap with the deployment hostname.
-     Standalone static deployments must populate absolute URLs before publishing. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" />
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- For GitHub Pages. The combined server generates its own sitemap with the deployment hostname. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://kesab333.github.io/PhysicX/</loc></url>
+  <url><loc>https://kesab333.github.io/PhysicX/features.html</loc></url>
+  <url><loc>https://kesab333.github.io/PhysicX/gallery/gallery.html</loc></url>
+  <url><loc>https://kesab333.github.io/PhysicX/playground.html</loc></url>
+  <url><loc>https://kesab333.github.io/PhysicX/classroom.html</loc></url>
+  <url><loc>https://kesab333.github.io/PhysicX/pricing.html</loc></url>
+  <url><loc>https://kesab333.github.io/PhysicX/download.html</loc></url>
+  <url><loc>https://kesab333.github.io/PhysicX/about/about.html</loc></url>
+  <url><loc>https://kesab333.github.io/PhysicX/contacts/contact.html</loc></url>
+  <url><loc>https://kesab333.github.io/PhysicX/docs/documentation.html</loc></url>
+</urlset>

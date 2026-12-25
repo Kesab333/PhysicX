@@ -1,67 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About — PhysicX</title>
-  <meta name="description" content="PhysicX makes physics visual and interactive. Built in India by Yash Vardhan Jha.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://physicx-api.onrender.com; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Our story — PhysicX</title>
+  <meta name="description" content="PhysicX turns physics from something students read into something they do. Why we build it, and who builds it.">
   <link rel="icon" type="image/png" href="../assets/icon/logo.png">
   <link rel="stylesheet" href="../shared.css">
-  <style>
-    .mv { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .mv h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .mv p { color: var(--muted); }
-    .dev { display: grid; grid-template-columns: 200px 1fr; gap: 36px; align-items: center; }
-    .dev img { width: 200px; height: 200px; border-radius: 24px; object-fit: cover; border: 1px solid var(--line); box-shadow: var(--shadow); }
-    .dev h2 { font-size: 1.6rem; margin-bottom: 4px; }
-    .dev .role { color: var(--accent); font-weight: 600; margin-bottom: 14px; }
-    .dev p { color: var(--muted); margin-bottom: 16px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; }
-    @media (max-width: 720px) { .mv, .dev { grid-template-columns: 1fr; } .dev { text-align: center; } .dev img { margin: 0 auto; } .chips, .links { justify-content: center; } }
-  </style>
+  <link rel="stylesheet" href="../css/pages.css">
+  <script src="../js/theme.js"></script>
 </head>
 <body>
 <main>
   <section class="page-hero">
     <div class="container">
-      <h1>Physics, made visible</h1>
-      <p>PhysicX turns equations into simulations you can see, change and measure.</p>
+      <span class="eyebrow">Our story</span>
+      <h1>Physics is something <span class="gradient-text">you do</span></h1>
+      <p>Not something you only read. PhysicX gives every student a laboratory that is always open, and every teacher a classroom that keeps up.</p>
     </div>
   </section>
 
-  <section class="section" style="padding-top:40px;">
+  <section class="section flush-top">
     <div class="container container-narrow">
       <div class="mv">
-        <div class="card reveal"><div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></svg></div>
-          <h3>Mission</h3><p>Give every student and teacher a hands-on physics lab on their own computer.</p></div>
-        <div class="card reveal reveal-delay-1"><div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
-          <h3>Vision</h3><p>Become the go-to simulation platform for schools, universities and labs.</p></div>
+        <div class="card card-hover reveal"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></svg></span>
+          <h3>Mission</h3><p>A hands-on science laboratory for every student and teacher, in their own language, on the computer they already have.</p></div>
+        <div class="card card-hover reveal reveal-delay-1"><span class="icon-tile violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <h3>Vision</h3><p>The place schools, coaching institutes and curious minds go to understand science, not just to memorise it.</p></div>
       </div>
     </div>
   </section>
 
   <section class="section section-soft">
+    <div class="container">
+      <div class="section-head center reveal"><span class="eyebrow">What we believe</span><h2 class="section-title">Three promises</h2></div>
+      <div class="values">
+        <div class="card reveal"><span class="icon-tile green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Real physics, always</h3><p>Our simulations follow the laws they teach, and our lab parts behave like the real hardware. No faked results.</p></div>
+        <div class="card reveal reveal-delay-1"><span class="icon-tile pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><h3>Beautiful and calm</h3><p>A tool you enjoy opening, comfortable for long study sessions and clear on a projector.</p></div>
+        <div class="card reveal reveal-delay-2"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><h3>Every learner included</h3><p>23 languages, a tutor who speaks, a magnifier, and a price a student can afford.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container container-narrow">
       <div class="dev reveal">
-        <img src="../assets/photo/yash.png" alt="Yash Vardhan Jha" width="200" height="200" onerror="this.style.display='none'">
+        <img src="../assets/photo/yash.png" alt="Yash Vardhan Jha" width="200" height="200" loading="lazy">
         <div>
+          <span class="eyebrow">Founder</span>
           <h2>Yash Vardhan Jha</h2>
-          <div class="role">Creator of PhysicX</div>
-          <p>Master's in Physics, NIT Karnataka. Builds scientific software that is rigorous and easy to use.</p>
-          <div class="chips"><span class="badge">Python</span><span class="badge">OpenGL</span><span class="badge">NumPy</span><span class="badge">React</span><span class="badge">FastAPI</span></div>
+          <div class="role">Founder and creator of PhysicX</div>
+          <p>Master's in Physics, NIT Karnataka. Builds learning tools that are rigorous about the science and simple to use, so that every student can see the physics they study.</p>
           <div class="links">
-            <a class="btn btn-secondary btn-sm" href="mailto:yashvardhanjha321@gmail.com">Email</a>
-            <a class="btn btn-secondary btn-sm" href="https://github.com/Kesab333/" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/yash-vardhan-jha-5144111b4" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-secondary btn-sm" href="../contacts/contact.html">Get in touch</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/Kesab333/" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/yash-vardhan-jha-5144111b4" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <section class="section flush-top">
+    <div class="container">
+      <div class="cta-band reveal zoom">
+        <h2>Join us in the lab</h2>
+        <p>Students, teachers, schools and partners: there is a place for you at PhysicX.</p>
+        <div class="actions"><a class="btn btn-white btn-lg" href="../register.html">Start free <span class="arrow">→</span></a><a class="btn btn-glass btn-lg" href="../contacts/contact.html?topic=schools">Partner with us</a></div>
+      </div>
+    </div>
+  </section>
 </main>
+
 <script src="../js/config.js"></script>
 <script src="../js/auth.js"></script>
 <script src="../js/nav.js"></script>
+<script src="../js/fx.js"></script>
 </body>
 </html>

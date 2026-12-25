@@ -90,3 +90,111 @@ test('GitHub Pages pages link inside the repository and call the PhysicX server'
   assert.equal(context.APP_CONTEXT.route('login.html'), '/PhysicX/login.html');
   assert.equal(context.CONFIG.API_URL, 'https://physicx-api.onrender.com/api');
 });
+
+// ---- Security of every page (the site is public: nothing may run that the site did not ship) ----
+const { readdirSync, existsSync } = require('node:fs');
+const crypto = require('node:crypto');
+const siteRoot = path.join(__dirname, '..');
+function pages(dir = siteRoot) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    if (entry.name.startsWith('.') || entry.name === 'tests' || entry.name === 'node_modules') return [];
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return pages(full);
+    return entry.name.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(entry.name) ? [full] : [];
+  });
+}
+const page = (file) => readFileSync(file, 'utf8');
+const name = (file) => path.relative(siteRoot, file).replace(/\\/g, '/');
+
+test('every page has a strict content security policy and referrer policy', () => {
+  for (const file of pages()) {
+    const html = page(file);
+    const csp = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/);
+    assert.ok(csp, `${name(file)} has no CSP`);
+    assert.match(csp[1], /object-src 'none'|default-src 'none'/, name(file));
+    assert.match(csp[1], /base-uri '(self|none)'/, name(file));
+    assert.doesNotMatch(csp[1], /'unsafe-eval'|script-src[^;]*'unsafe-inline'/, name(file));
+    // LAN classrooms are served over plain HTTP; the server adds the HTTPS upgrade only over HTTPS.
+    assert.doesNotMatch(csp[1], /upgrade-insecure-requests/, name(file));
+    if (name(file) !== 'docs/index.html') assert.match(html, /<meta name="referrer" content="strict-origin-when-cross-origin">/, name(file));
+  }
+});
+
+test('pages run no inline code: no inline scripts, no on* handlers, no javascript: links', () => {
+  for (const file of pages()) {
+    const html = page(file);
+    const csp = html.match(/content="([^"]*script-src[^"]*)"/)?.[1] || '';
+    for (const [, code] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+      // The only allowed inline script is pinned by its exact SHA-256 in the page's own policy.
+      const hash = crypto.createHash('sha256').update(code).digest('base64');
+      assert.ok(csp.includes(`'sha256-${hash}'`), `${name(file)} has an inline script that its policy does not pin`);
+    }
+    assert.doesNotMatch(html.replace(/<script type="application\/ld\+json">[^<]*<\/script>/g, ''), /<script\s(?![^>]*\bsrc=)[^>]*>[^<]+</, `${name(file)} inline script with attributes`);
+    assert.doesNotMatch(html, /\son[a-z]+\s*=\s*["']/i, `${name(file)} has an inline event handler`);
+    assert.doesNotMatch(html, /href\s*=\s*["']\s*javascript:/i, name(file));
+    assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic/, `${name(file)} loads a third-party font`);
+  }
+});
+
+test('only the pricing page may load the payment provider', () => {
+  for (const file of pages()) {
+    const html = page(file);
+    if (name(file) === 'pricing.html') assert.match(html, /checkout\.razorpay\.com/);
+    else assert.doesNotMatch(html, /checkout\.razorpay\.com/i, name(file));
+  }
+});
+
+test('links that open other sites cannot reach back into the page', () => {
+  for (const file of pages()) {
+    for (const [tag] of page(file).matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) assert.match(tag, /rel="[^"]*noopener[^"]*"/, `${name(file)}: ${tag}`);
+  }
+});
+
+test('old screenshots are gone and every local image, script and stylesheet exists', () => {
+  for (const file of pages()) {
+    const html = page(file);
+    assert.doesNotMatch(html, /assets\/screenshots/, name(file));
+    for (const [, ref] of html.matchAll(/(?:src|href|data-full)="([^"#?]+\.(?:webp|png|jpg|svg|css|js))"/g)) {
+      if (/^(https?:)?\/\//.test(ref)) continue;
+      const target = ref.startsWith('/') ? path.join(siteRoot, ref) : path.join(path.dirname(file), ref);
+      assert.ok(existsSync(target), `${name(file)} points to a missing file: ${ref}`);
+    }
+  }
+});
+
+test('private notes and tests are never published by GitHub Pages', () => {
+  const config = readFileSync(path.join(siteRoot, '_config.yml'), 'utf8');
+  for (const entry of ['README.md', '"**/README.md"', 'tests']) assert.ok(config.includes(entry), entry);
+  assert.match(readFileSync(path.join(siteRoot, '.well-known', 'security.txt'), 'utf8'), /^Contact: mailto:/m);
+});
+
+test('installers stay placeholders until real HTTPS links are filled in', () => {
+  const toasts = [];
+  const assigned = [];
+  const context = {
+    navigator: { userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', platform: 'Win32' },
+    document: { addEventListener() {}, querySelectorAll: () => [], querySelector: () => null, getElementById: () => null },
+    location: { href: 'https://example.test/download.html', assign: (url) => assigned.push(String(url)) },
+    URL
+  };
+  context.window = context;
+  context.PX_UI = { toast: (text) => toasts.push(text) };
+  vm.createContext(context);
+  vm.runInContext(source('download'), context);
+  const api = context.PX_DOWNLOAD;
+  assert.ok(api, 'download.js exposes PX_DOWNLOAD');
+  assert.equal(api.detect(), 'windows');
+  api.start('windows');
+  assert.equal(assigned.length, 0);
+  assert.equal(toasts.length, 1);
+});
+
+test('provider sign-in only leaves for the providers themselves', () => {
+  const code = source('oauth');
+  for (const host of ['accounts.google.com', 'login.microsoftonline.com', 'github.com', 'www.facebook.com']) assert.ok(code.includes(`'${host}'`), host);
+  assert.match(code, /isProviderUrl\(provider, result\.data\.url\)/);
+});
+
+test('after signing in, visitors only return to known pages', () => {
+  assert.match(source('auth'), /\['pricing\.html', 'download\.html'\]\.includes/);
+});

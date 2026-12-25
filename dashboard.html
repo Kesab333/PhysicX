@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://physicx-api.onrender.com; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Account — PhysicX</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="assets/icon/logo.png">
   <link rel="stylesheet" href="shared.css">
   <link rel="stylesheet" href="dashboard.css">
+  <script src="js/theme.js"></script>
 </head>
 <body data-footer="none">
 <main class="dash">
@@ -118,11 +121,11 @@
         <div class="panel-head"><h1 id="h-devices">Devices</h1><p>Computers where the PhysicX app is signed in.</p></div>
         <div class="stat-grid">
           <div class="stat"><label>Active device</label><strong data-current-device>–</strong></div>
-          <div class="stat"><label>Device changes used</label><strong data-changes-used>–</strong></div>
-          <div class="stat"><label>Changes left</label><strong data-changes-left>–</strong></div>
+          <div class="stat"><label>Changes used this month</label><strong data-changes-used>–</strong></div>
+          <div class="stat"><label>Changes left</label><strong data-changes-left>–</strong><span class="hint" data-changes-reset></span></div>
         </div>
         <div class="box">
-          <div class="box-head"><div><h2>All devices</h2><p>Remove a computer you no longer use. Signing in on a new one uses a device change.</p></div></div>
+          <div class="box-head"><div><h2>All devices</h2><p>PhysicX runs on one computer at a time. To move, remove the old one here or sign out in its app, then sign in on the new one. Moving to a different computer uses one of 3 changes a month; going back to the computer you used last is free.</p></div></div>
           <div class="rows" data-devices><div class="empty"><span class="skeleton"></span></div></div>
         </div>
       </section>
@@ -218,7 +221,7 @@
 <dialog class="modal" id="dlg-device">
   <form method="dialog" data-confirm="device">
     <h2>Remove this device?</h2>
-    <p><strong data-device-name></strong> will be signed out of the PhysicX app.</p>
+    <p><strong data-device-name></strong> will be signed out of the PhysicX app. Signing in again on this same computer is free; signing in on a different one uses a device change.</p>
     <div class="status-message" data-msg></div>
     <div class="actions"><button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button><button class="btn btn-danger" value="ok">Remove</button></div>
   </form>

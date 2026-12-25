@@ -1,0 +1,8 @@
+# GitHub Pages: publish the pages only. Maintainer notes and tests stay in the repository.
+include:
+  - .well-known
+exclude:
+  - README.md
+  - "**/README.md"
+  - tests
+  - "*.cjs"
